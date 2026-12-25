@@ -1,0 +1,4 @@
+{"test":"disabled","status":{"enabled":false,"intervalMs":100,"checked":0,"invalid":0,"errors":0,"latest":[]}}
+{"test":"takeover","stalledWorker":"audit1","status":{"enabled":true,"intervalMs":100,"checked":28,"invalid":1,"errors":0,"latest":[{"runId":"dirty","status":"INVALID","cursor":3,"checkedAt":"2026-12-18T18:32:55.115312Z"},{"runId":"healthy","status":"VALID","cursor":3,"checkedAt":"2026-12-18T18:32:55.010871Z"}]}}
+{"test":"resumed","status":{"enabled":true,"intervalMs":100,"checked":2,"invalid":1,"errors":0,"latest":[{"runId":"healthy","status":"VALID","cursor":3,"checkedAt":"2026-12-18T18:32:57.239370Z"},{"runId":"dirty","status":"INVALID","cursor":3,"checkedAt":"2026-12-18T18:32:57.100015Z"}]},"ledgerUnchanged":true}
+{"test":"complete","passed":true}

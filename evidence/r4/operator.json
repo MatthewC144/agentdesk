@@ -1,0 +1,50 @@
+{
+  "closure": {
+    "run": "closed-68bfd0bc1f524573",
+    "status": "CLOSED",
+    "expectedCallbacks": 6,
+    "acceptedCallbacks": 6,
+    "expectedReferences": 11,
+    "acceptedReferences": 11,
+    "uniqueEvents": 8,
+    "matches": true
+  },
+  "captureMs": 28.83,
+  "eventMs": 2069.26,
+  "summaryMs": 2257.42,
+  "match": {
+    "valid": true,
+    "scope": "confirmedEvents",
+    "reason": "matched",
+    "missing": [],
+    "conflicts": [],
+    "unconfirmed": [],
+    "unexpected": [],
+    "missingRuns": [],
+    "resetCursor": true,
+    "confirmedMissingCount": 0,
+    "closedCaptures": [
+      "closed-68bfd0bc1f524573"
+    ],
+    "sealId": "6c64bdc291504db0a5922517d7161fd5",
+    "eventCount": 8,
+    "runCount": 1
+  },
+  "quota": {
+    "run": "closed-68bfd0bc1f524573-short",
+    "status": "OPEN",
+    "expectedCallbacks": 6,
+    "acceptedCallbacks": 5,
+    "expectedReferences": 11,
+    "acceptedReferences": 9,
+    "uniqueEvents": 7,
+    "matches": false
+  },
+  "partialDelivery": {
+    "pending": 0,
+    "dead": 0,
+    "delivered": 5,
+    "attempted": 5
+  },
+  "sealRefused": true
+}

@@ -1,0 +1,20 @@
+test_ack_and_removal_roll_back_together (__main__.OutboxTest.test_ack_and_removal_roll_back_together) ... ok
+test_atomic_capacity (__main__.OutboxTest.test_atomic_capacity) ... ok
+test_attempt_budget_survives_interrupted_send (__main__.OutboxTest.test_attempt_budget_survives_interrupted_send) ... ok
+test_conflict_isolation_and_requeue (__main__.OutboxTest.test_conflict_isolation_and_requeue) ... ok
+test_frozen_even_after_success (__main__.OutboxTest.test_frozen_even_after_success) ... ok
+test_ledger_capacity_and_old_database (__main__.OutboxTest.test_ledger_capacity_and_old_database) ... ok
+test_legacy_queue_and_seal_remain_confirmed_only (__main__.OutboxTest.test_legacy_queue_and_seal_remain_confirmed_only) ... ok
+test_pending_and_dead_never_match (__main__.OutboxTest.test_pending_and_dead_never_match) ... ok
+test_private_files_and_unexpected_data (__main__.OutboxTest.test_private_files_and_unexpected_data) ... ok
+test_read_only_inspection_never_creates_a_missing_queue (__main__.OutboxTest.test_read_only_inspection_never_creates_a_missing_queue) ... ok
+test_reconciliation_observes_event_contents (__main__.OutboxTest.test_reconciliation_observes_event_contents) ... ok
+test_retry_after_and_invalid_ack (__main__.OutboxTest.test_retry_after_and_invalid_ack) ... ok
+test_seal_rejects_gaps_and_untrusted_evidence (__main__.OutboxTest.test_seal_rejects_gaps_and_untrusted_evidence) ... ok
+test_worker_owns_sender_until_ctrl_c (__main__.OutboxTest.test_worker_owns_sender_until_ctrl_c) ... ok
+test_worker_retries_until_ack (__main__.OutboxTest.test_worker_retries_until_ack) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.934s
+
+OK

@@ -1,0 +1,29 @@
+name: agentdesk-observe
+services:
+  prometheus:
+    image: prom/prometheus:v3.4.1
+    ports: ["127.0.0.1:${AD_PROM_PORT:-19090}:9090"]
+    environment:
+      APP_PORT: ${AD_PORT:-8717}
+    volumes:
+      - ./prometheus.yml:/etc/agentdesk/prometheus.yml:ro
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        sed "s/APP_PORT/$$APP_PORT/g" /etc/agentdesk/prometheus.yml >/tmp/local.yml
+        exec /bin/prometheus --config.file=/tmp/local.yml --storage.tsdb.path=/prometheus --storage.tsdb.retention.time=12h
+  grafana:
+    image: grafana/grafana:12.0.2
+    ports: ["127.0.0.1:${AD_GRAFANA_PORT:-13040}:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${AD_GRAFANA_PASSWORD:?Set a private password}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/agentdesk/overview.json
+    volumes:
+      - ./provisioning:/etc/grafana/provisioning:ro
+      - ./overview.json:/etc/agentdesk/overview.json:ro

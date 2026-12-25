@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+umask 077
+command_name=${1:-start}
+case "$command_name" in
+  build)
+    if ! command -v mvn >/dev/null; then
+      for f in "$HOME"/.m2/wrapper/dists/apache-maven-3.9.*/*/*/bin/mvn; do
+        if [[ -x $f ]]; then export PATH="$(dirname "$f"):$PATH"; break; fi
+      done
+    fi
+    exec mvn -B -ntp clean package ;;
+  verify|outbox|reconcile|vault|walkthrough) shift; exec python3 -B "tools/$command_name.py" "$@" ;;
+  demo|check|bench|follow) shift; exec python3 tools/lab.py "$command_name" "$@" ;;
+  start|stop|db) ;;
+  *) echo 'Usage: ./agentdesk [build|start|db|demo|walkthrough|verify RUN|reconcile|vault|outbox [OPTIONS] ACTION|follow RUN [CURSOR]|check|bench|stop]' >&2; exit 2 ;;
+esac
+mkdir -p .agentdesk
+if [[ ! -s .agentdesk/db.key ]]; then
+  (set -C; openssl rand -hex 24 > .agentdesk/db.key)
+fi
+export AD_PASSWORD=$(cat .agentdesk/db.key)
+export AD_JDBC="jdbc:postgresql://127.0.0.1:${AD_DB_PORT:-55462}/agentdesk"
+if [[ "$command_name" == stop ]]; then exec docker compose stop db; fi
+if [[ "$command_name" == start && ! -f target/agentdesk-0.5.1.jar ]]; then
+  ./agentdesk build
+fi
+docker compose up -d --wait db
+if [[ "$command_name" == db ]]; then exit 0; fi
+exec java -jar target/agentdesk-0.5.1.jar

@@ -1,0 +1,8 @@
+Recovery drills AD_INCREMENTAL=false
+PASS  JVM SIGKILL after commit. Restarted at cursor 6, SSE resumed 3..6, 0 duplicates. restartToGetMs=2574.25
+PASS  erased disposable snapshot. Replay restored 6 events and 113 tokens, 0 duplicates. injectToGetMs=82.28
+PASS  snapshot trigger saw 3 rows, HTTP 500 left only cursor 1 in SQL/GET/SSE. Retry committed 3 rows total, 42 tokens, 0 duplicates. retryMs=7.75 totalMs=344.0
+PASS  dropped committed HTTP 200, client saw EOF. Same bytes returned original snapshot, changed usage returned 409. 3 rows, 42 tokens, 0 duplicates. retryMs=8.95 totalMs=122.8
+LOCK  {"peakWaiters": 4, "sampleWindowMs": 13.42, "heldPosts": [{"status": 503, "ms": 362.91, "retryAfter": "1"}, {"status": 503, "ms": 365.13, "retryAfter": "1"}, {"status": 503, "ms": 191.47, "retryAfter": "1"}, {"status": 503, "ms": 191.02, "retryAfter": "1"}, {"status": 503, "ms": 190.89, "retryAfter": "1"}, {"status": 503, "ms": 189.46, "retryAfter": "1"}, {"status": 503, "ms": 364.28, "retryAfter": "1"}, {"status": 503, "ms": 712.53, "retryAfter": "1"}, {"status": 503, "ms": 190.89, "retryAfter": "1"}, {"status": 503, "ms": 190.84, "retryAfter": "1"}], "independentGet": {"status": 200, "ms": 16.14, "retryAfter": null}, "health": {"status": 200, "ms": 6.35, "retryAfter": null}}
+GUARD {"writeGuard": true, "trackedRuns": 0, "admittedWrites": 16, "admissionRejections": 6, "lockTimeouts": 4}
+PASS  10 writers returned 503 with Retry-After. Independent GET and health returned 200. After release 3 rows, 42 tokens, 0 duplicates. retryMs=12.92 totalMs=118.92

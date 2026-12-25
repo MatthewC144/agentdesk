@@ -1,0 +1,7 @@
+{"test":"delayed-client","mode":"pg","framesPerReader":192,"fastMs":157.67,"delayedMs":1493.96,"retainedLanes":0}
+{"test":"missing-tail","mode":"pg","reason":"silent writer killed after ACK","hints":0,"received":3,"after":5,"through":8,"recoveryMs":1004.6,"timeoutMs":2500,"retryUnchanged":true}
+{"test":"listen-reconnected","observedNewHint":true}
+{"test":"delayed-client","mode":"redis","framesPerReader":192,"fastMs":196.89,"delayedMs":1511.5,"retainedLanes":0}
+{"test":"missing-tail","mode":"redis","reason":"silent writer killed after ACK","hints":0,"received":3,"after":5,"through":8,"recoveryMs":1009.56,"timeoutMs":2500,"retryUnchanged":true}
+{"test":"missing-tail","mode":"redis","reason":"Redis stopped","hints":0,"received":3,"after":5,"through":8,"recoveryMs":1008.95,"timeoutMs":2500,"retryUnchanged":true}
+{"test":"broker-restarted","attempts":1,"observedNewHint":true}

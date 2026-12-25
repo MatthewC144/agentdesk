@@ -1,0 +1,923 @@
+{
+  "offline": {
+    "legacy": true,
+    "usageCases": 5,
+    "rejected": {
+      "empty without plan": "Empty export needs a plan",
+      "missing parent without plan": "Expected one root",
+      "wrong trace": "Unexpected trace",
+      "mixed traces": "Unexpected trace",
+      "unknown span": "Unmapped span",
+      "wrong parent": "Unexpected parent or type",
+      "wrong type": "Unexpected parent or type",
+      "changed usage": "Contradictory span records",
+      "changed terminal": "Contradictory span records",
+      "invalid root": "Expected one root",
+      "missing parent mapping": "Every task needs a mapping",
+      "bad attempt 1": "Duplicate span or attempt",
+      "bad attempt True": "Invalid attempt",
+      "bad attempt 17": "Invalid attempt",
+      "bad spanId span_222222222222222222222222": "Duplicate span or attempt",
+      "bad parentSpanId span_222222222222222222222222": "Span parent disagrees with task tree",
+      "bad count -1": "Invalid token counts",
+      "bad count True": "Invalid token counts",
+      "bad count 1.2": "Invalid token counts",
+      "bad count None": "Invalid token counts",
+      "bad count 1000000000": "Invalid token counts"
+    }
+  },
+  "live": {
+    "empty": {
+      "snapshot": {
+        "runId": "leaf-bed6d6239d86423d",
+        "cursor": 0,
+        "complete": false,
+        "observedTokens": 0,
+        "hasUnknownUsage": false,
+        "minimumEventsToComplete": 6,
+        "capacityExceeded": false,
+        "tasks": [
+          {
+            "taskId": "answer",
+            "parentId": "review",
+            "latestAttempt": 0,
+            "status": "UNSEEN",
+            "complete": false,
+            "observedTokens": 0,
+            "gaps": [
+              {
+                "attempt": 1,
+                "missingSeq": [
+                  1
+                ],
+                "missingTerminal": true
+              }
+            ]
+          },
+          {
+            "taskId": "lead",
+            "parentId": null,
+            "latestAttempt": 0,
+            "status": "UNSEEN",
+            "complete": false,
+            "observedTokens": 0,
+            "gaps": [
+              {
+                "attempt": 1,
+                "missingSeq": [
+                  1
+                ],
+                "missingTerminal": true
+              }
+            ]
+          },
+          {
+            "taskId": "review",
+            "parentId": "lead",
+            "latestAttempt": 0,
+            "status": "UNSEEN",
+            "complete": false,
+            "observedTokens": 0,
+            "gaps": [
+              {
+                "attempt": 1,
+                "missingSeq": [
+                  1
+                ],
+                "missingTerminal": true
+              }
+            ]
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "taskId": "answer",
+          "attempt": 1,
+          "outcome": "UNSEEN",
+          "spanId": "span_52cfc06beebf4618ae5277be",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        },
+        {
+          "taskId": "lead",
+          "attempt": 1,
+          "outcome": "UNSEEN",
+          "spanId": "span_eb6cbfa27b1543d3ae2bd558",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        },
+        {
+          "taskId": "review",
+          "attempt": 1,
+          "outcome": "UNSEEN",
+          "spanId": "span_cbb220646ff347faa143467b",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        }
+      ],
+      "baseline": {
+        "latest": {
+          "answer": {
+            "attempt": 0,
+            "outcome": "UNSEEN",
+            "tokens": 0
+          },
+          "lead": {
+            "attempt": 0,
+            "outcome": "UNSEEN",
+            "tokens": 0
+          },
+          "review": {
+            "attempt": 0,
+            "outcome": "UNSEEN",
+            "tokens": 0
+          }
+        },
+        "observedTokens": 0,
+        "hasUnknownUsage": false
+      }
+    },
+    "missingLeaf": {
+      "snapshot": {
+        "runId": "leaf-bed6d6239d86423d",
+        "cursor": 4,
+        "complete": false,
+        "observedTokens": 0,
+        "hasUnknownUsage": false,
+        "minimumEventsToComplete": 6,
+        "capacityExceeded": false,
+        "tasks": [
+          {
+            "taskId": "answer",
+            "parentId": "review",
+            "latestAttempt": 0,
+            "status": "UNSEEN",
+            "complete": false,
+            "observedTokens": 0,
+            "gaps": [
+              {
+                "attempt": 1,
+                "missingSeq": [
+                  1
+                ],
+                "missingTerminal": true
+              }
+            ]
+          },
+          {
+            "taskId": "lead",
+            "parentId": null,
+            "latestAttempt": 1,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 0,
+            "gaps": []
+          },
+          {
+            "taskId": "review",
+            "parentId": "lead",
+            "latestAttempt": 1,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 0,
+            "gaps": []
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "taskId": "answer",
+          "attempt": 1,
+          "outcome": "UNSEEN",
+          "spanId": "span_52cfc06beebf4618ae5277be",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        },
+        {
+          "taskId": "lead",
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_eb6cbfa27b1543d3ae2bd558",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        },
+        {
+          "taskId": "review",
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_cbb220646ff347faa143467b",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        }
+      ],
+      "baseline": {
+        "latest": {
+          "answer": {
+            "attempt": 0,
+            "outcome": "UNSEEN",
+            "tokens": 0
+          },
+          "lead": {
+            "attempt": 1,
+            "outcome": "SUCCEEDED",
+            "tokens": 0
+          },
+          "review": {
+            "attempt": 1,
+            "outcome": "SUCCEEDED",
+            "tokens": 0
+          }
+        },
+        "observedTokens": 0,
+        "hasUnknownUsage": false
+      }
+    },
+    "unseenMappingRejected": {
+      "status": 409,
+      "unchanged": true
+    },
+    "filled": {
+      "snapshot": {
+        "runId": "leaf-bed6d6239d86423d",
+        "cursor": 7,
+        "complete": true,
+        "observedTokens": 42,
+        "hasUnknownUsage": false,
+        "minimumEventsToComplete": 7,
+        "capacityExceeded": false,
+        "tasks": [
+          {
+            "taskId": "answer",
+            "parentId": "review",
+            "latestAttempt": 1,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 42,
+            "gaps": []
+          },
+          {
+            "taskId": "lead",
+            "parentId": null,
+            "latestAttempt": 1,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 0,
+            "gaps": []
+          },
+          {
+            "taskId": "review",
+            "parentId": "lead",
+            "latestAttempt": 1,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 0,
+            "gaps": []
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "taskId": "answer",
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_52cfc06beebf4618ae5277be",
+          "usage": "USAGE",
+          "tokens": 42
+        },
+        {
+          "taskId": "lead",
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_eb6cbfa27b1543d3ae2bd558",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        },
+        {
+          "taskId": "review",
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_cbb220646ff347faa143467b",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        }
+      ],
+      "baseline": {
+        "latest": {
+          "answer": {
+            "attempt": 1,
+            "outcome": "SUCCEEDED",
+            "tokens": 42
+          },
+          "lead": {
+            "attempt": 1,
+            "outcome": "SUCCEEDED",
+            "tokens": 0
+          },
+          "review": {
+            "attempt": 1,
+            "outcome": "SUCCEEDED",
+            "tokens": 0
+          }
+        },
+        "observedTokens": 42,
+        "hasUnknownUsage": false
+      }
+    },
+    "duplicate": {
+      "snapshot": {
+        "runId": "leaf-bed6d6239d86423d",
+        "cursor": 7,
+        "complete": true,
+        "observedTokens": 42,
+        "hasUnknownUsage": false,
+        "minimumEventsToComplete": 7,
+        "capacityExceeded": false,
+        "tasks": [
+          {
+            "taskId": "answer",
+            "parentId": "review",
+            "latestAttempt": 1,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 42,
+            "gaps": []
+          },
+          {
+            "taskId": "lead",
+            "parentId": null,
+            "latestAttempt": 1,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 0,
+            "gaps": []
+          },
+          {
+            "taskId": "review",
+            "parentId": "lead",
+            "latestAttempt": 1,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 0,
+            "gaps": []
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "taskId": "answer",
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_52cfc06beebf4618ae5277be",
+          "usage": "USAGE",
+          "tokens": 42
+        },
+        {
+          "taskId": "lead",
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_eb6cbfa27b1543d3ae2bd558",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        },
+        {
+          "taskId": "review",
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_cbb220646ff347faa143467b",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        }
+      ],
+      "baseline": {
+        "latest": {
+          "answer": {
+            "attempt": 1,
+            "outcome": "SUCCEEDED",
+            "tokens": 42
+          },
+          "lead": {
+            "attempt": 1,
+            "outcome": "SUCCEEDED",
+            "tokens": 0
+          },
+          "review": {
+            "attempt": 1,
+            "outcome": "SUCCEEDED",
+            "tokens": 0
+          }
+        },
+        "observedTokens": 42,
+        "hasUnknownUsage": false
+      }
+    },
+    "crossTraceRejected": {
+      "runId": "leaf-bed6d6239d86423d",
+      "unchanged": true
+    },
+    "retryFirst": {
+      "snapshot": {
+        "runId": "retry-fb79fd9cedef42e2",
+        "cursor": 5,
+        "complete": false,
+        "observedTokens": 42,
+        "hasUnknownUsage": false,
+        "minimumEventsToComplete": 7,
+        "capacityExceeded": false,
+        "tasks": [
+          {
+            "taskId": "answer",
+            "parentId": "lead",
+            "latestAttempt": 2,
+            "status": "SUCCEEDED",
+            "complete": false,
+            "observedTokens": 42,
+            "gaps": [
+              {
+                "attempt": 1,
+                "missingSeq": [
+                  1
+                ],
+                "missingTerminal": true
+              }
+            ]
+          },
+          {
+            "taskId": "lead",
+            "parentId": null,
+            "latestAttempt": 1,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 0,
+            "gaps": []
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "taskId": "answer",
+          "attempt": 1,
+          "outcome": "UNSEEN",
+          "spanId": "span_222222222222222222222222",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        },
+        {
+          "taskId": "answer",
+          "attempt": 2,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_333333333333333333333333",
+          "usage": "USAGE",
+          "tokens": 42
+        },
+        {
+          "taskId": "lead",
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_111111111111111111111111",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        }
+      ],
+      "baseline": {
+        "latest": {
+          "answer": {
+            "attempt": 2,
+            "outcome": "SUCCEEDED",
+            "tokens": 42
+          },
+          "lead": {
+            "attempt": 1,
+            "outcome": "SUCCEEDED",
+            "tokens": 0
+          }
+        },
+        "observedTokens": 42,
+        "hasUnknownUsage": false
+      }
+    },
+    "lateFailure": {
+      "snapshot": {
+        "runId": "retry-fb79fd9cedef42e2",
+        "cursor": 8,
+        "complete": true,
+        "observedTokens": 42,
+        "hasUnknownUsage": true,
+        "minimumEventsToComplete": 8,
+        "capacityExceeded": false,
+        "tasks": [
+          {
+            "taskId": "answer",
+            "parentId": "lead",
+            "latestAttempt": 2,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 42,
+            "gaps": []
+          },
+          {
+            "taskId": "lead",
+            "parentId": null,
+            "latestAttempt": 1,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 0,
+            "gaps": []
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "taskId": "answer",
+          "attempt": 1,
+          "outcome": "FAILED",
+          "spanId": "span_222222222222222222222222",
+          "usage": "USAGE_UNKNOWN",
+          "tokens": null
+        },
+        {
+          "taskId": "answer",
+          "attempt": 2,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_333333333333333333333333",
+          "usage": "USAGE",
+          "tokens": 42
+        },
+        {
+          "taskId": "lead",
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_111111111111111111111111",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        }
+      ],
+      "baseline": {
+        "latest": {
+          "answer": {
+            "attempt": 2,
+            "outcome": "SUCCEEDED",
+            "tokens": 42
+          },
+          "lead": {
+            "attempt": 1,
+            "outcome": "SUCCEEDED",
+            "tokens": 0
+          }
+        },
+        "observedTokens": 42,
+        "hasUnknownUsage": true
+      }
+    },
+    "correctionRejected": {
+      "status": 409,
+      "unchanged": true,
+      "runId": "retry-fb79fd9cedef42e2",
+      "cursor": 8
+    },
+    "mappingRejected": {
+      "status": 409,
+      "unchanged": true
+    },
+    "correctedCopy": {
+      "snapshot": {
+        "runId": "corrected-8c2846f0acc54bd7",
+        "cursor": 8,
+        "complete": true,
+        "observedTokens": 49,
+        "hasUnknownUsage": false,
+        "minimumEventsToComplete": 8,
+        "capacityExceeded": false,
+        "tasks": [
+          {
+            "taskId": "answer",
+            "parentId": "lead",
+            "latestAttempt": 2,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 49,
+            "gaps": []
+          },
+          {
+            "taskId": "lead",
+            "parentId": null,
+            "latestAttempt": 1,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 0,
+            "gaps": []
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "taskId": "answer",
+          "attempt": 1,
+          "outcome": "FAILED",
+          "spanId": "span_222222222222222222222222",
+          "usage": "USAGE",
+          "tokens": 7
+        },
+        {
+          "taskId": "answer",
+          "attempt": 2,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_333333333333333333333333",
+          "usage": "USAGE",
+          "tokens": 42
+        },
+        {
+          "taskId": "lead",
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_111111111111111111111111",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        }
+      ],
+      "baseline": {
+        "latest": {
+          "answer": {
+            "attempt": 2,
+            "outcome": "SUCCEEDED",
+            "tokens": 42
+          },
+          "lead": {
+            "attempt": 1,
+            "outcome": "SUCCEEDED",
+            "tokens": 0
+          }
+        },
+        "observedTokens": 49,
+        "hasUnknownUsage": false
+      }
+    },
+    "parentMissing": {
+      "snapshot": {
+        "runId": "atomic-05fe27e2265c4385",
+        "cursor": 6,
+        "complete": false,
+        "observedTokens": 42,
+        "hasUnknownUsage": true,
+        "minimumEventsToComplete": 8,
+        "capacityExceeded": false,
+        "tasks": [
+          {
+            "taskId": "answer",
+            "parentId": "lead",
+            "latestAttempt": 2,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 42,
+            "gaps": []
+          },
+          {
+            "taskId": "lead",
+            "parentId": null,
+            "latestAttempt": 0,
+            "status": "UNSEEN",
+            "complete": false,
+            "observedTokens": 0,
+            "gaps": [
+              {
+                "attempt": 1,
+                "missingSeq": [
+                  1
+                ],
+                "missingTerminal": true
+              }
+            ]
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "taskId": "answer",
+          "attempt": 1,
+          "outcome": "FAILED",
+          "spanId": "span_222222222222222222222222",
+          "usage": "USAGE_UNKNOWN",
+          "tokens": null
+        },
+        {
+          "taskId": "answer",
+          "attempt": 2,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_333333333333333333333333",
+          "usage": "USAGE",
+          "tokens": 42
+        },
+        {
+          "taskId": "lead",
+          "attempt": 1,
+          "outcome": "UNSEEN",
+          "spanId": "span_111111111111111111111111",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        }
+      ],
+      "baseline": {
+        "latest": {
+          "answer": {
+            "attempt": 2,
+            "outcome": "SUCCEEDED",
+            "tokens": 42
+          },
+          "lead": {
+            "attempt": 0,
+            "outcome": "UNSEEN",
+            "tokens": 0
+          }
+        },
+        "observedTokens": 42,
+        "hasUnknownUsage": true
+      }
+    },
+    "newParentAndCorrectionRejected": {
+      "status": 409,
+      "unchanged": true,
+      "runId": "atomic-05fe27e2265c4385",
+      "cursor": 6
+    },
+    "started": {
+      "snapshot": {
+        "runId": "zero-a9b13093494b4d69",
+        "cursor": 5,
+        "complete": false,
+        "observedTokens": 0,
+        "hasUnknownUsage": false,
+        "minimumEventsToComplete": 6,
+        "capacityExceeded": false,
+        "tasks": [
+          {
+            "taskId": "answer",
+            "parentId": "review",
+            "latestAttempt": 1,
+            "status": "RUNNING",
+            "complete": false,
+            "observedTokens": 0,
+            "gaps": [
+              {
+                "attempt": 1,
+                "missingSeq": [],
+                "missingTerminal": true
+              }
+            ]
+          },
+          {
+            "taskId": "lead",
+            "parentId": null,
+            "latestAttempt": 1,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 0,
+            "gaps": []
+          },
+          {
+            "taskId": "review",
+            "parentId": "lead",
+            "latestAttempt": 1,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 0,
+            "gaps": []
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "taskId": "answer",
+          "attempt": 1,
+          "outcome": "RUNNING",
+          "spanId": "span_52cfc06beebf4618ae5277be",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        },
+        {
+          "taskId": "lead",
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_eb6cbfa27b1543d3ae2bd558",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        },
+        {
+          "taskId": "review",
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_cbb220646ff347faa143467b",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        }
+      ],
+      "baseline": {
+        "latest": {
+          "answer": {
+            "attempt": 1,
+            "outcome": "RUNNING",
+            "tokens": 0
+          },
+          "lead": {
+            "attempt": 1,
+            "outcome": "SUCCEEDED",
+            "tokens": 0
+          },
+          "review": {
+            "attempt": 1,
+            "outcome": "SUCCEEDED",
+            "tokens": 0
+          }
+        },
+        "observedTokens": 0,
+        "hasUnknownUsage": false
+      }
+    },
+    "knownZero": {
+      "snapshot": {
+        "runId": "zero-a9b13093494b4d69",
+        "cursor": 7,
+        "complete": true,
+        "observedTokens": 0,
+        "hasUnknownUsage": false,
+        "minimumEventsToComplete": 7,
+        "capacityExceeded": false,
+        "tasks": [
+          {
+            "taskId": "answer",
+            "parentId": "review",
+            "latestAttempt": 1,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 0,
+            "gaps": []
+          },
+          {
+            "taskId": "lead",
+            "parentId": null,
+            "latestAttempt": 1,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 0,
+            "gaps": []
+          },
+          {
+            "taskId": "review",
+            "parentId": "lead",
+            "latestAttempt": 1,
+            "status": "SUCCEEDED",
+            "complete": true,
+            "observedTokens": 0,
+            "gaps": []
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "taskId": "answer",
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_52cfc06beebf4618ae5277be",
+          "usage": "USAGE_ZERO",
+          "tokens": 0
+        },
+        {
+          "taskId": "lead",
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_eb6cbfa27b1543d3ae2bd558",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        },
+        {
+          "taskId": "review",
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "spanId": "span_cbb220646ff347faa143467b",
+          "usage": "UNOBSERVED",
+          "tokens": null
+        }
+      ],
+      "baseline": {
+        "latest": {
+          "answer": {
+            "attempt": 1,
+            "outcome": "SUCCEEDED",
+            "tokens": 0
+          },
+          "lead": {
+            "attempt": 1,
+            "outcome": "SUCCEEDED",
+            "tokens": 0
+          },
+          "review": {
+            "attempt": 1,
+            "outcome": "SUCCEEDED",
+            "tokens": 0
+          }
+        },
+        "observedTokens": 0,
+        "hasUnknownUsage": false
+      }
+    }
+  }
+}

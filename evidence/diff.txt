@@ -1,0 +1,3 @@
+PASS  72 paired out-of-order prefixes, GET, duplicate/ID/slot conflicts, ordered SSE and replay
+PASS  16 sparse receipts need 4096 or 4098 rows. Limit accepts duplicates and rejects a new event
+PASS  incremental / full / incremental on one run and replay

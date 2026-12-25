@@ -1,0 +1,10 @@
+{
+  "measure": "85a6a17282fa47ea65860fc6ddde12532367e95bde05b3277188c99b50519b7c",
+  "release": "76b022ebaee02ffed5db93024654b42124052449da6367bf105d2ab392c21c2e",
+  "changed": [
+    "BOOT-INF/classes/static/console.css",
+    "BOOT-INF/classes/static/console.js",
+    "BOOT-INF/classes/static/index.html",
+    "BOOT-INF/classes/static/retry.canonical.json"
+  ]
+}

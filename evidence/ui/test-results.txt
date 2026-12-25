@@ -1,0 +1,60 @@
+PASS offline preview, seven widths, drawer, keyboard, retry coverage, filter, export, reset, task, service and recovery
+PASS injected gap, verification, real reconnect, pause/resume, timeout/retry, denied, empty and hosted sample
+PASS live update, verification, missing run, reselection, refresh, desktop and mobile
+{"test": "POST start to Chromium DOM", "run": "late-5982b06f1adb4958", "failureRowMs": 230.69999998807907, "summaryMs": 434.39999997615814}
+PASS SDK 5→8, mapped 2/3→3/3, duplicate POST, recorded recovery 2→0
+PASS complete observed prefix, missing mapped retry, invalid and valid local plan, 2/3→3/3
+PASS delayed cursor-5 HTTP 200 after cursor 8
+PASS delayed cursor-5 HTTP 503 after cursor 8
+PASS terminal before start, explicit zero, 37 attempts beyond 100-row journal
+PASS offline recording matches both source rows
+{
+  "closure": {
+    "run": "closed-7545b686ef134e94",
+    "status": "CLOSED",
+    "expectedCallbacks": 6,
+    "acceptedCallbacks": 6,
+    "expectedReferences": 11,
+    "acceptedReferences": 11,
+    "uniqueEvents": 8,
+    "matches": true
+  },
+  "captureMs": 46.12,
+  "eventMs": 2112.05,
+  "summaryMs": 2292.04,
+  "match": {
+    "valid": true,
+    "scope": "confirmedEvents",
+    "reason": "matched",
+    "missing": [],
+    "conflicts": [],
+    "unconfirmed": [],
+    "unexpected": [],
+    "missingRuns": [],
+    "resetCursor": true,
+    "confirmedMissingCount": 0,
+    "closedCaptures": [
+      "closed-7545b686ef134e94"
+    ],
+    "sealId": "25ebdc92d374432dacd1fc102bf44125",
+    "eventCount": 8,
+    "runCount": 1
+  },
+  "quota": {
+    "run": "closed-7545b686ef134e94-short",
+    "status": "OPEN",
+    "expectedCallbacks": 6,
+    "acceptedCallbacks": 5,
+    "expectedReferences": 11,
+    "acceptedReferences": 9,
+    "uniqueEvents": 7,
+    "matches": false
+  },
+  "partialDelivery": {
+    "pending": 0,
+    "dead": 0,
+    "delivered": 5,
+    "attempted": 5
+  },
+  "sealRefused": true
+}

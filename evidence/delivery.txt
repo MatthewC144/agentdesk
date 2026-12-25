@@ -1,0 +1,7 @@
+PASS  SIGKILL after SQLite commit, transport error, batch still pending
+PASS  429 + 7 x 503, retry delays, dead letter, manual requeue, no private marker
+PASS  offline recovery and manual retry offline-7affdf62b6944d63 overload-7029faf6d8404bef
+PASS  SIGKILL after server ACK before delete, restarted sender ack-a46742d6d8a14f66
+PASS  committed POST lost its HTTP response, identical retransmission lost-ac5af82340634cc1
+PASS  conflicting 43-token batch quarantined on 409, independent run delivered independent-7dc5f08df5d04489
+PASS  GET, SSE and replay agree on 8 unique events per run, 42 observed tokens, unknown first usage

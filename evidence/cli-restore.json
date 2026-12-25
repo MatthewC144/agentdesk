@@ -1,0 +1,19 @@
+{
+  "valid": true,
+  "reason": "matched",
+  "missing": [],
+  "conflicts": [],
+  "unconfirmed": [],
+  "unexpected": [],
+  "missingRuns": [],
+  "resetCursor": true,
+  "confirmedMissingCount": 0,
+  "sealId": "2d145be08d044b2fbd41dd316c32ed5d",
+  "eventCount": 8,
+  "runCount": 1,
+  "verifiedJournals": 3,
+  "coverage": "sealed SDK runs only",
+  "migratedClone": false,
+  "restoreMs": 984.47,
+  "throughCheckMs": 2533.63
+}

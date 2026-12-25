@@ -1,0 +1,13 @@
+GET http://127.0.0.1:19041/runs/triage-a8fe4774896942f8
+Parent finishes first      cursor   3   tokens   31   partial   lead=SUCCEEDED#1  research=UNSEEN#0  tests=UNSEEN#0
+Retry arrives backwards    cursor   6   tokens   50   partial   lead=SUCCEEDED#1  research=SUCCEEDED#2  tests=UNSEEN#0
+Child still running        cursor   8   tokens   62   partial   lead=SUCCEEDED#1  research=SUCCEEDED#2  tests=RUNNING#1
+Earlier failure arrives    cursor  11   tokens   69   partial   lead=SUCCEEDED#1  research=SUCCEEDED#2  tests=RUNNING#1
+Last receipt delivered     cursor  12   tokens   69   complete  lead=SUCCEEDED#1  research=SUCCEEDED#2  tests=SUCCEEDED#1
+Re-send entire log         cursor  12   tokens   69   complete  lead=SUCCEEDED#1  research=SUCCEEDED#2  tests=SUCCEEDED#1
+Rebuild matched. Last-Event-ID 5 returned exactly 6..12.
+PASS  6 concurrent declarations, 12 identical writers racing replay
+PASS  conflicts roll back, malformed events and oversized bodies rejected
+PASS  contested slot: 1 committed, 7 conflicts
+PASS  8 shuffled writers; 32 attempts; 64-bit total; live SSE + paged resume
+PASS  SDK span fixture: 3 tasks, 42 synthetic tokens

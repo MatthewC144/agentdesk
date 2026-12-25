@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentDesk · Journal replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f6;color:#152b3b;font:16px/1.58 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif}
+main{max-width:1080px;margin:auto;padding:32px 26px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:24px;font-weight:650}small,.mono,button{font:13px/1.55 ui-monospace,Menlo,monospace;letter-spacing:.02em}small,.muted{color:#526879}
+#mark{display:inline-block;width:20px;height:15px;background:linear-gradient(90deg,#067967 25%,transparent 25% 36%,#067967 36% 64%,transparent 64% 75%,#067967 75%);margin-right:10px;transform:skew(-14deg)}
+article{background:#122c3f;color:#fff;border-radius:16px;padding:26px 30px}h1{font-size:clamp(23px,3.3vw,34px);letter-spacing:-.03em;margin:10px 0}article p{color:#ccdae1;margin:0;max-width:820px;min-height:54px}
+nav{margin-top:20px}button{border:1px solid #5a7588;padding:8px 15px;border-radius:8px;background:none;color:white;cursor:pointer}
+button:hover{background:#25475b}button:disabled{opacity:.4;cursor:default}#next{background:#81e6cd;color:#08283c;font-weight:bold}
+#track{display:flex;gap:6px;flex:1}#track button{height:29px;flex:1;padding:0;color:#c3d3df}#track .on{background:#81e6cd;color:#122c3f}
+#status{padding:4px 12px;border-radius:16px;background:#ffdfa5;color:#623808;font-size:13px}#status.done{background:#81e6cd;color:#154f41}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:17px 0}
+section,details{background:white;border:1px solid #dae3e8;border-radius:13px;padding:18px 20px;min-width:0}h2{font-size:18px;margin:0 0 8px}
+.card strong{display:block;margin:16px 0 4px;font-size:22px}.card .gap{color:#975914}.ok{color:#00745e}
+summary{cursor:pointer;font-weight:600}pre{font:12px/1.5 Menlo,monospace;overflow:auto;max-height:350px}
+.bar{height:14px;border-radius:4px;background:#e7eef2;margin:4px 0 14px}.bar div{border-radius:4px;height:100%;background:#0a8873}
+.bottom{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-top:16px}footer{font-size:13px;margin:18px 0}a{color:#006954}p{margin:.4em 0}#stats{font-weight:600;color:#94edd6}
+@media(max-width:680px){main{padding:16px 12px}.grid,.bottom{grid-template-columns:1fr;gap:8px}article{padding:18px}nav{flex-wrap:wrap}#track{order:-1;flex-basis:100%}.card strong{font-size:17px;margin:4px 0}.card{padding:12px 15px}header small{font-size:11px}article .line{flex-wrap:wrap}}
+</style>
+<main>
+<header><div><span id="mark"></span>AgentDesk</div><small>POSTGRESQL 16 · LOCAL REPLAY</small></header>
+<article aria-live="polite">
+<div class="line"><span class="mono" id="stats"></span><span id="status"></span></div>
+<h1 id="title"></h1><p id="story"></p>
+<nav><button id="prev">← Back</button><div id="track"></div><button id="next">Next →</button></nav>
+</article>
+<div id="cards" class="grid"></div>
+<details><summary>Inspect the request and response</summary><pre id="data"></pre></details>
+<div class="bottom">
+<section><h2>How many events per batch?</h2>
+<div class="line">One at a time <b class="mono">1,218.3 events/s</b></div><div class="bar"><div style="width:7.81%;background:#597892"></div></div>
+<div class="line">Batches of 16 <b class="mono">15,605.2 events/s</b></div><div class="bar"><div style="width:100%"></div></div>
+<small>Four local clients submitted 384 prepared events per round. The median request p95 over six rounds was 4.54 ms for single events and 5.02 ms for batches.</small></section>
+<section><h2>What did batching save?</h2><p>For 96 events in one task, snapshot updates fell from 96 to 6. Historical row reads fell from 4,560 to 240.</p><small>This earlier implementation reread task history on each append. Longer histories still cost more. The trial excluded sustained traffic and remote hosts.</small></section>
+</div>
+<footer class="muted">Use the arrow keys to step through real responses for synthetic tasks. <a href="trace.json">Events and snapshots</a> · <a href="matrix.jsonl">Later load trials</a> · <a href="recovery-true.txt">Recovery checks</a></footer>
+</main>
+<script>
+const steps=[
+  {
+    "request": {
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead"
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead"
+        }
+      ]
+    },
+    "state": {
+      "runId": "walk-a7eae7914a38459e",
+      "cursor": 0,
+      "complete": false,
+      "observedTokens": 0,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 6,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null,
+          "latestAttempt": 0,
+          "status": "UNSEEN",
+          "complete": false,
+          "observedTokens": 0,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead",
+          "latestAttempt": 0,
+          "status": "UNSEEN",
+          "complete": false,
+          "observedTokens": 0,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead",
+          "latestAttempt": 0,
+          "status": "UNSEEN",
+          "complete": false,
+          "observedTokens": 0,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "request": [
+      {
+        "eventId": "lead-1-1",
+        "taskId": "lead",
+        "attempt": 1,
+        "seq": 1,
+        "kind": "START",
+        "tokens": 0
+      },
+      {
+        "eventId": "lead-1-2",
+        "taskId": "lead",
+        "attempt": 1,
+        "seq": 2,
+        "kind": "USAGE",
+        "tokens": 31
+      },
+      {
+        "eventId": "lead-1-3",
+        "taskId": "lead",
+        "attempt": 1,
+        "seq": 3,
+        "kind": "SUCCEEDED",
+        "tokens": 0
+      }
+    ],
+    "state": {
+      "runId": "walk-a7eae7914a38459e",
+      "cursor": 3,
+      "complete": false,
+      "observedTokens": 31,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 7,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null,
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 31,
+          "gaps": []
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead",
+          "latestAttempt": 0,
+          "status": "UNSEEN",
+          "complete": false,
+          "observedTokens": 0,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead",
+          "latestAttempt": 0,
+          "status": "UNSEEN",
+          "complete": false,
+          "observedTokens": 0,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "request": [
+      {
+        "eventId": "research-2-3",
+        "taskId": "research",
+        "attempt": 2,
+        "seq": 3,
+        "kind": "SUCCEEDED",
+        "tokens": 0
+      },
+      {
+        "eventId": "research-2-2",
+        "taskId": "research",
+        "attempt": 2,
+        "seq": 2,
+        "kind": "USAGE",
+        "tokens": 19
+      },
+      {
+        "eventId": "research-2-1",
+        "taskId": "research",
+        "attempt": 2,
+        "seq": 1,
+        "kind": "START",
+        "tokens": 0
+      }
+    ],
+    "state": {
+      "runId": "walk-a7eae7914a38459e",
+      "cursor": 6,
+      "complete": false,
+      "observedTokens": 50,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 10,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null,
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 31,
+          "gaps": []
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead",
+          "latestAttempt": 2,
+          "status": "SUCCEEDED",
+          "complete": false,
+          "observedTokens": 19,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead",
+          "latestAttempt": 0,
+          "status": "UNSEEN",
+          "complete": false,
+          "observedTokens": 0,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "request": [
+      {
+        "eventId": "research-2-2",
+        "taskId": "research",
+        "attempt": 2,
+        "seq": 2,
+        "kind": "USAGE",
+        "tokens": 19
+      }
+    ],
+    "state": {
+      "runId": "walk-a7eae7914a38459e",
+      "cursor": 6,
+      "complete": false,
+      "observedTokens": 50,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 10,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null,
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 31,
+          "gaps": []
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead",
+          "latestAttempt": 2,
+          "status": "SUCCEEDED",
+          "complete": false,
+          "observedTokens": 19,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead",
+          "latestAttempt": 0,
+          "status": "UNSEEN",
+          "complete": false,
+          "observedTokens": 0,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "request": [
+      {
+        "eventId": "tests-1-1",
+        "taskId": "tests",
+        "attempt": 1,
+        "seq": 1,
+        "kind": "START",
+        "tokens": 0
+      },
+      {
+        "eventId": "tests-1-2",
+        "taskId": "tests",
+        "attempt": 1,
+        "seq": 2,
+        "kind": "USAGE",
+        "tokens": 12
+      }
+    ],
+    "state": {
+      "runId": "walk-a7eae7914a38459e",
+      "cursor": 8,
+      "complete": false,
+      "observedTokens": 62,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 11,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null,
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 31,
+          "gaps": []
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead",
+          "latestAttempt": 2,
+          "status": "SUCCEEDED",
+          "complete": false,
+          "observedTokens": 19,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead",
+          "latestAttempt": 1,
+          "status": "RUNNING",
+          "complete": false,
+          "observedTokens": 12,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [],
+              "missingTerminal": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "request": [
+      {
+        "eventId": "research-1-1",
+        "taskId": "research",
+        "attempt": 1,
+        "seq": 1,
+        "kind": "START",
+        "tokens": 0
+      },
+      {
+        "eventId": "research-1-2",
+        "taskId": "research",
+        "attempt": 1,
+        "seq": 2,
+        "kind": "USAGE",
+        "tokens": 7
+      },
+      {
+        "eventId": "research-1-3",
+        "taskId": "research",
+        "attempt": 1,
+        "seq": 3,
+        "kind": "FAILED",
+        "tokens": 0
+      }
+    ],
+    "state": {
+      "runId": "walk-a7eae7914a38459e",
+      "cursor": 11,
+      "complete": false,
+      "observedTokens": 69,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 12,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null,
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 31,
+          "gaps": []
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead",
+          "latestAttempt": 2,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 26,
+          "gaps": []
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead",
+          "latestAttempt": 1,
+          "status": "RUNNING",
+          "complete": false,
+          "observedTokens": 12,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [],
+              "missingTerminal": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "request": [
+      {
+        "eventId": "tests-1-3",
+        "taskId": "tests",
+        "attempt": 1,
+        "seq": 3,
+        "kind": "SUCCEEDED",
+        "tokens": 0
+      }
+    ],
+    "state": {
+      "runId": "walk-a7eae7914a38459e",
+      "cursor": 12,
+      "complete": true,
+      "observedTokens": 69,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 12,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null,
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 31,
+          "gaps": []
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead",
+          "latestAttempt": 2,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 26,
+          "gaps": []
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead",
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 12,
+          "gaps": []
+        }
+      ]
+    }
+  },
+  {
+    "request": null,
+    "state": {
+      "runId": "walk-a7eae7914a38459e",
+      "cursor": 12,
+      "complete": true,
+      "observedTokens": 69,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 12,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null,
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 31,
+          "gaps": []
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead",
+          "latestAttempt": 2,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 26,
+          "gaps": []
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead",
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 12,
+          "gaps": []
+        }
+      ]
+    }
+  }
+];
+const copy=[
+["Declare three tasks","The root task, lead, has two children, research and tests. Declaring them first makes silent tasks visible."],
+["The root succeeded with two gaps","Neither child has reported an event. The snapshot counts only the 31 tokens received so far."],
+["Where is the first attempt?","The second research attempt arrived in reverse order. It succeeded, but every event from attempt one is missing."],
+["The same usage arrives twice","The event ID and payload match. The cursor stays at 6 and the token count stays at 50."],
+["Tests are still open","The tests task reported a start and 12 tokens. It has yet to report an outcome."],
+["The earlier failure arrives late","The first attempt failed after 7 tokens. The total increases, while the second attempt still determines the outcome."],
+["All three histories are complete","The final receipt closes tests. All known attempts for declared tasks are complete through cursor 12."],
+["Replay the journal","Rebuilding the snapshot gives the same outcomes, usage and cursor. Replay reads events without calling models or tools."]];
+const $=id=>document.getElementById(id);
+let i=0;
+function draw(k){
+i=Math.max(0,Math.min(7,k)); const step=steps[i],s=step.state;
+$('title').textContent=copy[i][0];$('story').textContent=copy[i][1];
+$('stats').textContent='0'+(i+1)+' / 08   ·   CURSOR '+s.cursor+'   ·   '+s.observedTokens+' TOKENS';
+$('status').textContent=s.complete?'History complete':'Gaps remain';$('status').className=s.complete?'done':'';
+$('prev').disabled=i===0;$('next').disabled=i===7;
+$('cards').innerHTML=s.tasks.map(t=>'<section class="card"><div class="line"><b>'+t.taskId+'</b><small>'+t.observedTokens+' tokens</small></div><strong class="mono '+(t.status==='SUCCEEDED'?'ok':'')+'">'+t.status+'</strong><span class="'+(t.complete?'ok':'gap')+'">'+(t.complete?'Attempts complete':!t.latestAttempt?'No events':t.gaps.map(g=>'Attempt '+g.attempt+' missing '+([g.missingSeq.length?'sequence '+g.missingSeq.join(','):'',g.missingTerminal?'terminal event':''].filter(Boolean).join(' and '))).join(','))+'</span></section>').join('');
+$('data').textContent=JSON.stringify({method:i===0?'PUT': 'POST',path:'/runs/'+s.runId+(i===0?'':i===7?'/replay':'/events'),...step},null,2);
+[...$('track').children].forEach((b,n)=>{b.className=n===i?'on':'';b.setAttribute('aria-pressed',n===i)});
+}
+steps.forEach((_,j)=>{const b=document.createElement('button');b.textContent=j+1;b.onclick=()=>draw(j);$('track').appendChild(b)});
+$('prev').onclick=()=>draw(i-1);$('next').onclick=()=>draw(i+1);
+document.onkeydown=e=>{if(e.key==='ArrowLeft')draw(i-1);if(e.key==='ArrowRight')draw(i+1)};draw(0);
+</script></html>

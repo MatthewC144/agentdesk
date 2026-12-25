@@ -1,0 +1,19 @@
+name: agentdesk-v4
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: agentdesk
+      POSTGRES_USER: agentdesk
+      POSTGRES_PASSWORD: ${AD_PASSWORD:?Set AD_PASSWORD using the launcher}
+    ports:
+      - "127.0.0.1:${AD_DB_PORT:-55462}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentdesk -d agentdesk"]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+volumes:
+  pgdata:

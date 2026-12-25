@@ -1,0 +1,8 @@
+PASS live update, verification, missing run, reselection, refresh, desktop and mobile
+{"test": "POST start to Chromium DOM", "run": "late-04f78412ca1d46aa", "failureRowMs": 228.79999995231628, "summaryMs": 417}
+PASS SDK 5→8, mapped 2/3→3/3, duplicate POST, recorded recovery 2→0
+PASS complete observed prefix, missing mapped retry, invalid and valid local plan, 2/3→3/3
+PASS delayed cursor-5 HTTP 200 after cursor 8
+PASS delayed cursor-5 HTTP 503 after cursor 8
+PASS terminal before start, explicit zero, 37 attempts beyond 100-row journal
+PASS offline recording matches both source rows

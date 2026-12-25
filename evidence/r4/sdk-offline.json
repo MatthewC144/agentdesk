@@ -1,0 +1,49 @@
+{
+  "offline": {
+    "legacy": true,
+    "usageCases": 5,
+    "rejected": {
+      "empty without plan": "Empty export needs a plan",
+      "missing parent without plan": "Expected one root",
+      "wrong trace": "Unexpected trace",
+      "mixed traces": "Unexpected trace",
+      "unknown span": "Unmapped span",
+      "wrong parent": "Unexpected parent or type",
+      "wrong type": "Unexpected parent or type",
+      "changed usage": "Contradictory span records",
+      "changed terminal": "Contradictory span records",
+      "invalid root": "Expected one root",
+      "missing parent mapping": "Every task needs a mapping",
+      "bad attempt 1": "Duplicate span or attempt",
+      "bad attempt True": "Invalid attempt",
+      "bad attempt 17": "Invalid attempt",
+      "bad spanId span_222222222222222222222222": "Duplicate span or attempt",
+      "bad parentSpanId span_222222222222222222222222": "Span parent disagrees with task tree",
+      "bad count -1": "Invalid token counts",
+      "bad count True": "Invalid token counts",
+      "bad count 1.2": "Invalid token counts",
+      "bad count None": "Invalid token counts",
+      "bad count 1000000000": "Invalid token counts"
+    },
+    "retryCoverage": [
+      {
+        "expected": 3,
+        "finished": 2,
+        "complete": false,
+        "incomplete": [
+          {
+            "taskId": "answer",
+            "attempt": 2,
+            "spanId": "span_333333333333333333333333"
+          }
+        ]
+      },
+      {
+        "expected": 3,
+        "finished": 3,
+        "complete": true,
+        "incomplete": []
+      }
+    ]
+  }
+}

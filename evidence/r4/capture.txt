@@ -1,0 +1,10 @@
+test_equal_counts_cannot_hide_missing_callback (__main__.CaptureTest.test_equal_counts_cannot_hide_missing_callback) ... ok
+test_interrupt_before_closing_persists_open_marker (__main__.CaptureTest.test_interrupt_before_closing_persists_open_marker) ... ok
+test_nine_of_eleven_stops_even_after_drain (__main__.CaptureTest.test_nine_of_eleven_stops_even_after_drain) ... ok
+test_runner_allocates_ids_and_keeps_inferred_coverage_unknown (__main__.CaptureTest.test_runner_allocates_ids_and_keeps_inferred_coverage_unknown) ... ok
+test_six_callbacks_eleven_references_eight_unique (__main__.CaptureTest.test_six_callbacks_eleven_references_eight_unique) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.075s
+
+OK

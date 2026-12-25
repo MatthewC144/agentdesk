@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AgentDesk · Run monitor</title>
+<link rel="stylesheet" href="/console.css"><script defer src="/console.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to workspace</a>
+<div id="scrim" hidden></div>
+<aside id="sidebar" aria-label="Workspace navigation">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#61e1c7"/><path d="M5 19h6l4-10 6 18 4-11 2 3h4" fill="none" stroke="#102d31" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/></svg>AgentDesk<button id="closeMenu" class="square mobile" aria-label="Close navigation" data-icon="x"></button></div>
+<nav id="views" aria-label="Views">
+<button data-view="monitor" aria-current="page" data-icon="activity">Run monitor</button>
+<button data-view="service" data-icon="server">Service health</button>
+<button data-view="recovery" data-icon="restore">Recovery drill</button>
+</nav>
+<div class="runlist">
+<div class="listtitle">Runs <span id="size">0</span></div>
+<form id="find"><span data-icon="search"></span><input id="search" type="search" aria-label="Find a run by ID" placeholder="Find a run by ID" maxlength="64" autocomplete="off" required pattern="[A-Za-z0-9_\-]+"><button title="Open exact ID" aria-label="Open exact ID" data-icon="arrow"></button></form>
+<nav id="list" aria-label="Run IDs"></nav><small id="limit"></small>
+</div>
+<div class="sidefoot"><a href="/?sample" id="example" data-icon="play">Explore sample</a>
+<div><span data-icon="lock">Read-only</span><span>v0.5.1</span></div></div>
+</aside>
+<div id="workspace">
+<header><button class="square mobile" id="menu" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button>
+<div class="crumb"><span class="desktop" data-icon="grid">Workspace</span><span class="desktop" data-icon="chevron"></span><b id="currentView">Run monitor</b></div>
+<div class="connection"><span id="status" role="status">Connecting</span><span id="clock" class="desktop"></span><button class="square" id="refresh" title="Refresh and reconnect" aria-label="Refresh and reconnect" data-icon="refresh"></button></div></header>
+<main id="content" tabindex="-1">
+<div id="notice" class="message bad" role="alert" hidden></div>
+<div id="toast" role="status" hidden></div>
+<section id="monitor">
+<div id="empty" class="empty">
+<svg viewBox="0 0 200 104" width="200" aria-hidden="true"><g fill="#fff" stroke="#c8d9db"><rect x="19" y="5" width="162" height="94" rx="12"/><path stroke-dasharray="3 4" d="M57 14v76m44-76v76m44-76v76"/></g><g stroke-width="10" stroke-linecap="round"><path stroke="#64c7b4" d="M41 28h68"/><path stroke="#91a5db" d="M71 52h65"/><path stroke="#259985" d="M105 76h53"/></g></svg>
+<h1 id="emptyTitle">Loading runs…</h1>
+<p id="emptyText">Looking for workflow receipts on the local service.</p>
+<div id="emptyActions" hidden><a class="primary" href="/?sample" data-icon="play">Explore sample run</a>
+<p>Or run this command in another terminal</p>
+<button id="command" class="cmd" data-icon="copy">./agentdesk walkthrough</button></div></div>
+<article id="detail" hidden>
+<div class="heading"><div class="runHeading"><h1 id="run"></h1><button class="plain" id="copy" title="Copy run ID" aria-label="Copy run ID" data-icon="copy"></button></div>
+<button id="verify" class="primary" data-icon="shield">Verify journal</button></div>
+<div class="outcome"><span id="verdict" role="status"></span><button id="toIssues" hidden></button><span id="cursor">Snapshot</span></div>
+<div class="message warn" id="streamAlert" role="status" hidden><span></span><button id="reconnect" data-icon="refresh">Reconnect</button></div>
+<div class="message" id="check" role="status" hidden></div>
+<div class="message warn" id="sync" role="status" hidden></div>
+<div id="summary" hidden>
+<section class="facts card" id="facts" aria-label="Snapshot summary">
+<div><i data-icon="history"></i><div>Observed history<strong id="history"></strong><small id="gaps"></small></div></div>
+<div><i data-icon="layers"></i><div>Mapped spans<strong id="coverage">Unknown</strong><small id="coverageNote">No verified mapping</small>
+<button id="loadPlan" hidden>Load local plan</button><input id="mapFile" type="file" accept=".json" hidden></div></div>
+<div><i data-icon="coins"></i><div>Observed tokens<strong id="usage"></strong><small id="unknown"></small></div></div>
+</section>
+<section class="card trace">
+<div class="sectionHead"><div class="title"><h2>Execution trace</h2><span class="counter" id="attemptCount"></span></div>
+<div class="segments" aria-label="Trace view" role="group"><button id="all" aria-pressed="true">All attempts</button><button id="issues" aria-pressed="false">Issues <span id="issueCount"></span></button><button id="byTask" aria-pressed="false">By task</button></div></div>
+<div id="traceBody">
+<div class="traceGrid columns"><span>Task / attempt</span><span>Outcome</span><div id="axis"></div><span>Tokens</span></div>
+<div id="attempts"></div>
+<div id="noAttempts" class="noRows" hidden></div>
+<div class="traceFoot"><span class="key"><i></i>Receipt order<span class="desktop"> · Not elapsed time</span></span><span id="progress"></span></div>
+</div>
+<div id="taskBody" hidden><table class="results"><thead><tr><th>Task</th><th>Latest outcome</th><th>History</th><th>Observed tokens</th></tr></thead><tbody id="tasks"></tbody></table>
+<p class="hint">Latest uses the highest observed attempt number. Token totals include earlier attempts and exclude unreported usage.</p></div>
+</section>
+<section class="card journal" id="journal">
+<div class="sectionHead"><div class="title"><h2>Event journal</h2><span id="stream">Connecting</span></div>
+<div class="tools"><select id="kind" aria-label="Filter journal by event"><option value="">All events</option><option value="FAILED">Failures</option><option value="SUCCEEDED">Successes</option><option value="START">Starts</option><option value="USAGE">All usage</option><option value="USAGE_UNKNOWN">Unknown usage</option></select>
+<button id="hold" aria-pressed="false" data-icon="pause">Pause</button></div></div>
+<div id="filterBar" hidden><span id="scope"></span><button id="clear" data-icon="x">Clear filters</button></div>
+<div id="held" class="message warn" hidden></div>
+<div class="scroll"><table><thead><tr><th>Cursor</th><th>Task</th><th>Attempt</th><th>Seq</th><th>Event</th><th>Tokens</th></tr></thead><tbody id="events"></tbody></table></div>
+<div id="noEvents" class="noRows" hidden></div>
+<div class="traceFoot"><span id="window"></span><button class="plain" id="download" data-icon="download">Export JSON</button></div>
+</section>
+</div></article>
+</section>
+<section id="service" hidden>
+<div class="heading"><h1>Service health</h1><a href="/actuator/prometheus" id="prometheus" data-icon="external">Prometheus</a></div>
+<p class="intro" id="serviceInfo">Local JVM metrics · Updates every 5 seconds</p>
+<div class="card metrics">
+<div><span data-icon="activity">Admitted writes</span><b id="admit">—</b><small id="busy">Since startup</small></div>
+<div><span data-icon="database">Database pool</span><b id="pool">—</b><small id="waiting"></small><meter id="poolMeter" min="0" max="1" value="0" aria-label="Active connections"></meter></div>
+<div><span data-icon="server">JVM heap</span><b id="heap">—</b><small id="heapMax"></small><meter id="heapMeter" min="0" max="1" value="0" aria-label="Heap used"></meter></div>
+<div><span data-icon="shield">Integrity checks</span><b id="count">—</b><small id="worker"></small></div></div>
+<section class="card info"><h2>Stream delivery</h2><dl id="transport"></dl><small>Counts are local to this JVM. The stream limit is 32 connections.</small></section>
+<section class="card info" id="scans"><h2>Recent integrity scans</h2><div id="audits"></div></section>
+</section>
+<section id="recovery" hidden>
+<div class="heading"><h1>Recovery drill</h1><span class="recorded">Recorded · v0.4</span></div>
+<p class="intro">An older backup passed journal verification. Compare it with separately saved acknowledgments to see what was missing.</p>
+<section class="card info recording">
+<div class="sectionHead"><h2>Confirmed events</h2><div class="segments" role="group" aria-label="Recovery step"><button id="before" aria-pressed="true">Before repair</button><button id="after" aria-pressed="false">After repair</button></div></div>
+<div id="blocks" aria-hidden="true"></div><p id="recoveryOutcome" role="status"></p>
+<p id="record">Loading recorded results…</p>
+<details id="drill" hidden><summary>Inspect the recording</summary><p id="evidence"></p><ul id="missing"></ul><a id="rawRecord" href="/restore.jsonl" download>Download source JSONL ↓</a></details>
+</section>
+<p class="intro">This example uses a synthetic workflow. Switching steps only changes this view. No data in your service is modified.</p></section>
+</main>
+</div>
+</body></html>

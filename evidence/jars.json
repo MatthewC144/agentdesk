@@ -1,0 +1,10 @@
+{
+  "endurance": "2e757ec5e513139b1e581a630964c186f546c45d8eb8cf92af33c7aded65d725",
+  "release": "580ed4624d5683830a3f03e395a5ccc65aa7bfcd9f012b4aca452957e42b8a63",
+  "differingEntries": [
+    "BOOT-INF/classes/static/",
+    "BOOT-INF/classes/static/console.css",
+    "BOOT-INF/classes/static/console.js",
+    "BOOT-INF/classes/static/index.html"
+  ]
+}

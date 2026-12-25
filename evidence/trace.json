@@ -1,0 +1,547 @@
+[
+  {
+    "request": {
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead"
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead"
+        }
+      ]
+    },
+    "state": {
+      "runId": "walk-a7eae7914a38459e",
+      "cursor": 0,
+      "complete": false,
+      "observedTokens": 0,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 6,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null,
+          "latestAttempt": 0,
+          "status": "UNSEEN",
+          "complete": false,
+          "observedTokens": 0,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead",
+          "latestAttempt": 0,
+          "status": "UNSEEN",
+          "complete": false,
+          "observedTokens": 0,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead",
+          "latestAttempt": 0,
+          "status": "UNSEEN",
+          "complete": false,
+          "observedTokens": 0,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "request": [
+      {
+        "eventId": "lead-1-1",
+        "taskId": "lead",
+        "attempt": 1,
+        "seq": 1,
+        "kind": "START",
+        "tokens": 0
+      },
+      {
+        "eventId": "lead-1-2",
+        "taskId": "lead",
+        "attempt": 1,
+        "seq": 2,
+        "kind": "USAGE",
+        "tokens": 31
+      },
+      {
+        "eventId": "lead-1-3",
+        "taskId": "lead",
+        "attempt": 1,
+        "seq": 3,
+        "kind": "SUCCEEDED",
+        "tokens": 0
+      }
+    ],
+    "state": {
+      "runId": "walk-a7eae7914a38459e",
+      "cursor": 3,
+      "complete": false,
+      "observedTokens": 31,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 7,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null,
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 31,
+          "gaps": []
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead",
+          "latestAttempt": 0,
+          "status": "UNSEEN",
+          "complete": false,
+          "observedTokens": 0,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead",
+          "latestAttempt": 0,
+          "status": "UNSEEN",
+          "complete": false,
+          "observedTokens": 0,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "request": [
+      {
+        "eventId": "research-2-3",
+        "taskId": "research",
+        "attempt": 2,
+        "seq": 3,
+        "kind": "SUCCEEDED",
+        "tokens": 0
+      },
+      {
+        "eventId": "research-2-2",
+        "taskId": "research",
+        "attempt": 2,
+        "seq": 2,
+        "kind": "USAGE",
+        "tokens": 19
+      },
+      {
+        "eventId": "research-2-1",
+        "taskId": "research",
+        "attempt": 2,
+        "seq": 1,
+        "kind": "START",
+        "tokens": 0
+      }
+    ],
+    "state": {
+      "runId": "walk-a7eae7914a38459e",
+      "cursor": 6,
+      "complete": false,
+      "observedTokens": 50,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 10,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null,
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 31,
+          "gaps": []
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead",
+          "latestAttempt": 2,
+          "status": "SUCCEEDED",
+          "complete": false,
+          "observedTokens": 19,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead",
+          "latestAttempt": 0,
+          "status": "UNSEEN",
+          "complete": false,
+          "observedTokens": 0,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "request": [
+      {
+        "eventId": "research-2-2",
+        "taskId": "research",
+        "attempt": 2,
+        "seq": 2,
+        "kind": "USAGE",
+        "tokens": 19
+      }
+    ],
+    "state": {
+      "runId": "walk-a7eae7914a38459e",
+      "cursor": 6,
+      "complete": false,
+      "observedTokens": 50,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 10,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null,
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 31,
+          "gaps": []
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead",
+          "latestAttempt": 2,
+          "status": "SUCCEEDED",
+          "complete": false,
+          "observedTokens": 19,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead",
+          "latestAttempt": 0,
+          "status": "UNSEEN",
+          "complete": false,
+          "observedTokens": 0,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "request": [
+      {
+        "eventId": "tests-1-1",
+        "taskId": "tests",
+        "attempt": 1,
+        "seq": 1,
+        "kind": "START",
+        "tokens": 0
+      },
+      {
+        "eventId": "tests-1-2",
+        "taskId": "tests",
+        "attempt": 1,
+        "seq": 2,
+        "kind": "USAGE",
+        "tokens": 12
+      }
+    ],
+    "state": {
+      "runId": "walk-a7eae7914a38459e",
+      "cursor": 8,
+      "complete": false,
+      "observedTokens": 62,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 11,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null,
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 31,
+          "gaps": []
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead",
+          "latestAttempt": 2,
+          "status": "SUCCEEDED",
+          "complete": false,
+          "observedTokens": 19,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [
+                1
+              ],
+              "missingTerminal": true
+            }
+          ]
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead",
+          "latestAttempt": 1,
+          "status": "RUNNING",
+          "complete": false,
+          "observedTokens": 12,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [],
+              "missingTerminal": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "request": [
+      {
+        "eventId": "research-1-1",
+        "taskId": "research",
+        "attempt": 1,
+        "seq": 1,
+        "kind": "START",
+        "tokens": 0
+      },
+      {
+        "eventId": "research-1-2",
+        "taskId": "research",
+        "attempt": 1,
+        "seq": 2,
+        "kind": "USAGE",
+        "tokens": 7
+      },
+      {
+        "eventId": "research-1-3",
+        "taskId": "research",
+        "attempt": 1,
+        "seq": 3,
+        "kind": "FAILED",
+        "tokens": 0
+      }
+    ],
+    "state": {
+      "runId": "walk-a7eae7914a38459e",
+      "cursor": 11,
+      "complete": false,
+      "observedTokens": 69,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 12,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null,
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 31,
+          "gaps": []
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead",
+          "latestAttempt": 2,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 26,
+          "gaps": []
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead",
+          "latestAttempt": 1,
+          "status": "RUNNING",
+          "complete": false,
+          "observedTokens": 12,
+          "gaps": [
+            {
+              "attempt": 1,
+              "missingSeq": [],
+              "missingTerminal": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "request": [
+      {
+        "eventId": "tests-1-3",
+        "taskId": "tests",
+        "attempt": 1,
+        "seq": 3,
+        "kind": "SUCCEEDED",
+        "tokens": 0
+      }
+    ],
+    "state": {
+      "runId": "walk-a7eae7914a38459e",
+      "cursor": 12,
+      "complete": true,
+      "observedTokens": 69,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 12,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null,
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 31,
+          "gaps": []
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead",
+          "latestAttempt": 2,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 26,
+          "gaps": []
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead",
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 12,
+          "gaps": []
+        }
+      ]
+    }
+  },
+  {
+    "request": null,
+    "state": {
+      "runId": "walk-a7eae7914a38459e",
+      "cursor": 12,
+      "complete": true,
+      "observedTokens": 69,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 12,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "lead",
+          "parentId": null,
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 31,
+          "gaps": []
+        },
+        {
+          "taskId": "research",
+          "parentId": "lead",
+          "latestAttempt": 2,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 26,
+          "gaps": []
+        },
+        {
+          "taskId": "tests",
+          "parentId": "lead",
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 12,
+          "gaps": []
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentDesk · Backup recovery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f7;color:#122e37;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif}
+main{max-width:900px;margin:auto;padding:32px 24px}
+header,nav,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header b{font-size:21px;letter-spacing:-.04em}
+header small{border-radius:20px;padding:3px 12px;background:#f2eacd;color:#61501a;font-weight:bold}
+h1,h2,p{margin:.45em 0}
+h1{font-size:clamp(24px,4vw,34px)}
+h2{font-size:18px}p{color:#415f6a}
+article{padding:24px 28px;background:#112d37;border-radius:16px;margin:22px 0;color:white}
+article p{color:#cfdee0}
+nav{justify-content:start;gap:8px}
+button{cursor:pointer;font:inherit;font-size:14px;border:1px solid #7d9a9e;background:transparent;color:white;padding:7px 16px;border-radius:8px}
+button[aria-pressed="true"]{background:#b6f6e0;color:#0f3432;font-weight:bold}
+:focus-visible{outline:3px solid #e78d23;outline-offset:3px}
+#bar{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0}
+#bar i{height:16px;border-radius:4px;background:#7ce1c4}
+#bar .absent{background:repeating-linear-gradient(120deg,#f7c371 0 4px,#6c5939 4px 9px)}
+.line{margin-top:20px;color:#b6d2d9}.line strong{font-size:22px;color:white}
+section,details{background:white;border-radius:14px;border:1px solid #dbe5e7;padding:16px 22px;margin:12px 0}
+code,pre{font:13px/1.7 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+section code{display:block;color:#185c54}
+summary{cursor:pointer;font-weight:bold}
+a{color:#046452}footer{font-size:14px;margin-top:20px}
+@media(max-width:560px){main{padding:18px 12px}section,article,details{padding:14px}button{padding:6px 10px}.line{gap:3px}}
+</style>
+<main>
+<header><b>AgentDesk</b><small>v0.4 drill · offline replay</small></header>
+<h1>How can a valid journal be missing two events?</h1>
+<p>The service acknowledged two events after the backup. All six stored records agree. Comparing them with eight SDK receipts kept outside the database reveals the gap.</p>
+<article>
+<nav aria-label="Compare recovery stages">
+<button id="before" aria-pressed="true">Old backup</button>
+<button id="after" aria-pressed="false">Repaired backup</button>
+</nav>
+<div aria-live="polite">
+<div class="line"><strong id="missing"></strong><span id="count"></span></div>
+<div id="bar" aria-hidden="true"></div>
+<p id="result"></p>
+</div>
+</article>
+<section>
+<h2>Recover the events and read from cursor 0</h2>
+<p>On an isolated copy, the drill resubmitted both original events in reverse order, then repeated the submission. The journal order changed. Reading from zero and deduplicating by run and event ID yields eight events and 42 observed tokens. Some usage remains unknown.</p>
+<div id="ids"></div>
+</section>
+<section>
+<h2>Scope</h2>
+<p>The seal covers one SDK run. Check other queues, native tasks and events after the cutoff separately. This recording works offline. Switching stages leaves the database untouched.</p>
+</section>
+<details><summary>Inspect the recorded check</summary><pre id="raw"></pre></details>
+<footer><a href="restore.jsonl">Drill log (JSONL)</a><a href="../docs/restore.md">Recovery guide ↗</a><a href="../tools/restore_check.py">Drill script ↗</a></footer>
+</main>
+<script id="data" type="application/json">
+[
+{"test":"stale","valid":false,"reason":"mismatch","missing":[{"run":"restore","eventId":"span_333333333333333333333333-2"},{"run":"restore","eventId":"span_333333333333333333333333-3"}],"conflicts":[],"unconfirmed":[],"unexpected":[],"missingRuns":[],"resetCursor":true,"confirmedMissingCount":2,"sealId":"62b4b396569645968966d5dc1c4733b8","eventCount":8,"runCount":1,"verifiedJournals":1,"coverage":"sealed SDK runs only","migratedClone":false,"restoreMs":1000.21,"throughCheckMs":2558.69},
+{"test":"repaired","valid":true,"reason":"matched","missing":[],"conflicts":[],"unconfirmed":[],"unexpected":[],"missingRuns":[],"resetCursor":true,"confirmedMissingCount":0,"sealId":"62b4b396569645968966d5dc1c4733b8","eventCount":8,"runCount":1,"verifiedJournals":1,"coverage":"sealed SDK runs only","migratedClone":false,"restoreMs":1025.05,"throughCheckMs":4108.68}
+]
+</script>
+<script>
+const el=id=>document.getElementById(id);
+const [before,after]=JSON.parse(el("data").textContent);
+for(const {eventId} of before.missing){
+  const item=document.createElement("code");
+  item.textContent=eventId;
+  el("ids").append(item);
+}
+function show(record){
+  const expected=record.eventCount, missing=record.confirmedMissingCount;
+  el("before").setAttribute("aria-pressed",String(record===before));
+  el("after").setAttribute("aria-pressed",String(record===after));
+  el("missing").textContent="Missing acknowledgments in backup · "+missing+" events";
+  el("count").textContent="Matched "+(expected-missing)+" / "+expected;
+  el("bar").replaceChildren();
+  for(let i=0;i<expected;i++){
+    const mark=document.createElement("i");
+    if(i>=expected-missing) mark.className="absent";
+    el("bar").append(mark);
+  }
+  el("result").textContent=record.valid
+    ? "All eight events match the same seal after repair."
+    : "Internal checks pass, but two acknowledged events are missing. Keep writes paused while you investigate.";
+  el("raw").textContent=JSON.stringify(record,null,2);
+}
+el("before").onclick=()=>show(before);
+el("after").onclick=()=>show(after);
+show(before);
+</script>
+</html>

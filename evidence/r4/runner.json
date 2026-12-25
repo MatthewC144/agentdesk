@@ -1,0 +1,219 @@
+{
+  "sdk": "0.27.0",
+  "traceId": "trace_a927731d39ce45cf967e754a97037645",
+  "tree": {
+    "tasks": [
+      {
+        "taskId": "span_397f74c6be544756aed60b87",
+        "parentId": null
+      },
+      {
+        "taskId": "span_3d0f4df75fdf4c5eb8f27dc1",
+        "parentId": "span_397f74c6be544756aed60b87"
+      },
+      {
+        "taskId": "span_785db097c6fc488ead3b72d2",
+        "parentId": "span_3d0f4df75fdf4c5eb8f27dc1"
+      },
+      {
+        "taskId": "span_a03b9430425045e3af51f96b",
+        "parentId": "span_785db097c6fc488ead3b72d2"
+      }
+    ],
+    "sourceDigest": "1b0acbf2720d3d0ecda36d0fedebfd170b04c5bac4eed2c2f3748835fd2fdbde"
+  },
+  "events": [
+    {
+      "eventId": "span_397f74c6be544756aed60b87-1",
+      "taskId": "span_397f74c6be544756aed60b87",
+      "attempt": 1,
+      "seq": 1,
+      "kind": "START",
+      "tokens": 0
+    },
+    {
+      "eventId": "span_397f74c6be544756aed60b87-2",
+      "taskId": "span_397f74c6be544756aed60b87",
+      "attempt": 1,
+      "seq": 2,
+      "kind": "SUCCEEDED",
+      "tokens": 0
+    },
+    {
+      "eventId": "span_3d0f4df75fdf4c5eb8f27dc1-1",
+      "taskId": "span_3d0f4df75fdf4c5eb8f27dc1",
+      "attempt": 1,
+      "seq": 1,
+      "kind": "START",
+      "tokens": 0
+    },
+    {
+      "eventId": "span_3d0f4df75fdf4c5eb8f27dc1-2",
+      "taskId": "span_3d0f4df75fdf4c5eb8f27dc1",
+      "attempt": 1,
+      "seq": 2,
+      "kind": "SUCCEEDED",
+      "tokens": 0
+    },
+    {
+      "eventId": "span_785db097c6fc488ead3b72d2-1",
+      "taskId": "span_785db097c6fc488ead3b72d2",
+      "attempt": 1,
+      "seq": 1,
+      "kind": "START",
+      "tokens": 0
+    },
+    {
+      "eventId": "span_785db097c6fc488ead3b72d2-2",
+      "taskId": "span_785db097c6fc488ead3b72d2",
+      "attempt": 1,
+      "seq": 2,
+      "kind": "SUCCEEDED",
+      "tokens": 0
+    },
+    {
+      "eventId": "span_a03b9430425045e3af51f96b-1",
+      "taskId": "span_a03b9430425045e3af51f96b",
+      "attempt": 1,
+      "seq": 1,
+      "kind": "START",
+      "tokens": 0
+    },
+    {
+      "eventId": "span_a03b9430425045e3af51f96b-2",
+      "taskId": "span_a03b9430425045e3af51f96b",
+      "attempt": 1,
+      "seq": 2,
+      "kind": "USAGE",
+      "tokens": 7
+    },
+    {
+      "eventId": "span_a03b9430425045e3af51f96b-3",
+      "taskId": "span_a03b9430425045e3af51f96b",
+      "attempt": 1,
+      "seq": 3,
+      "kind": "SUCCEEDED",
+      "tokens": 0
+    }
+  ],
+  "mappedCoverage": null,
+  "mapping": "inferred",
+  "capture": "UNVERIFIED",
+  "delivery": {
+    "pending": 0,
+    "dead": 0,
+    "delivered": 1,
+    "attempted": 1
+  },
+  "result": {
+    "snapshot": {
+      "runId": "runner-c5d11d50fd0646e5",
+      "cursor": 9,
+      "complete": true,
+      "observedTokens": 7,
+      "hasUnknownUsage": false,
+      "minimumEventsToComplete": 9,
+      "capacityExceeded": false,
+      "tasks": [
+        {
+          "taskId": "span_397f74c6be544756aed60b87",
+          "parentId": null,
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 0,
+          "gaps": []
+        },
+        {
+          "taskId": "span_3d0f4df75fdf4c5eb8f27dc1",
+          "parentId": "span_397f74c6be544756aed60b87",
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 0,
+          "gaps": []
+        },
+        {
+          "taskId": "span_785db097c6fc488ead3b72d2",
+          "parentId": "span_3d0f4df75fdf4c5eb8f27dc1",
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 0,
+          "gaps": []
+        },
+        {
+          "taskId": "span_a03b9430425045e3af51f96b",
+          "parentId": "span_785db097c6fc488ead3b72d2",
+          "latestAttempt": 1,
+          "status": "SUCCEEDED",
+          "complete": true,
+          "observedTokens": 7,
+          "gaps": []
+        }
+      ]
+    },
+    "historyComplete": true,
+    "mappedCoverage": null,
+    "attempts": [
+      {
+        "taskId": "span_397f74c6be544756aed60b87",
+        "attempt": 1,
+        "outcome": "SUCCEEDED",
+        "spanId": "span_397f74c6be544756aed60b87",
+        "usage": "UNOBSERVED",
+        "tokens": null
+      },
+      {
+        "taskId": "span_3d0f4df75fdf4c5eb8f27dc1",
+        "attempt": 1,
+        "outcome": "SUCCEEDED",
+        "spanId": "span_3d0f4df75fdf4c5eb8f27dc1",
+        "usage": "UNOBSERVED",
+        "tokens": null
+      },
+      {
+        "taskId": "span_785db097c6fc488ead3b72d2",
+        "attempt": 1,
+        "outcome": "SUCCEEDED",
+        "spanId": "span_785db097c6fc488ead3b72d2",
+        "usage": "UNOBSERVED",
+        "tokens": null
+      },
+      {
+        "taskId": "span_a03b9430425045e3af51f96b",
+        "attempt": 1,
+        "outcome": "SUCCEEDED",
+        "spanId": "span_a03b9430425045e3af51f96b",
+        "usage": "USAGE",
+        "tokens": 7
+      }
+    ],
+    "baseline": {
+      "latest": {
+        "span_397f74c6be544756aed60b87": {
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "tokens": null
+        },
+        "span_3d0f4df75fdf4c5eb8f27dc1": {
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "tokens": null
+        },
+        "span_785db097c6fc488ead3b72d2": {
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "tokens": null
+        },
+        "span_a03b9430425045e3af51f96b": {
+          "attempt": 1,
+          "outcome": "SUCCEEDED",
+          "tokens": 7
+        }
+      },
+      "observedTokens": 7,
+      "hasUnknownUsage": false
+    }
+  }
+}

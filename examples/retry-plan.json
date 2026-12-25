@@ -1,0 +1,12 @@
+{
+  "traceId": "trace_11aa22bb33cc44dd55ee66ff77889900",
+  "tasks": [
+    {"taskId": "lead", "parentId": null},
+    {"taskId": "answer", "parentId": "lead"}
+  ],
+  "spans": [
+    {"spanId": "span_111111111111111111111111", "taskId": "lead", "attempt": 1, "parentSpanId": null, "type": "agent"},
+    {"spanId": "span_222222222222222222222222", "taskId": "answer", "attempt": 1, "parentSpanId": "span_111111111111111111111111", "type": "generation"},
+    {"spanId": "span_333333333333333333333333", "taskId": "answer", "attempt": 2, "parentSpanId": "span_111111111111111111111111", "type": "generation"}
+  ]
+}

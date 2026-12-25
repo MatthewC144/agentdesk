@@ -1,0 +1,5 @@
+Open http://127.0.0.1:19053/#retry-76d240db78634867
+Cursor 5   gap-free   mapped 2/3   answer FAILED   observed 0 tokens + unknown
+Cursor 8   gap-free   mapped 3/3   answer SUCCEEDED   observed 42 tokens + unknown
+Cursor 8   gap-free   mapped 3/3   answer SUCCEEDED   observed 42 tokens + unknown
+Duplicate unchanged. Replay matched. Run python3 -B tools/restore_check.py for the isolated backup drill.

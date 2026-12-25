@@ -1,0 +1,1 @@
+{"scenario":"stream","clients":32,"delivered":2560,"errors":0,"excessStatus":429,"resumedFrom":37,"suffix":43,"p50ms":157.8595,"p95ms":269.4943,"p99ms":440.235}

@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AgentDesk · Run monitor</title>
+<style>:root{
+  --ink:#192d35;--muted:#5a6d78;--line:#dce5e8;--teal:#087667;--mint:#dcf6ed;
+  --red:#bc3b42;--soft:#f6f9fa;--sidebar:#11282e;--rail:248px;--pad:clamp(22px,3vw,54px);
+  --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden],.mobile{display:none!important}
+body{margin:0;background:#f5f8f9;color:var(--ink);font:14px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button,a,summary,select{cursor:pointer;touch-action:manipulation}
+button,a,[data-icon],.title,.tools,.brand,.heading,.crumb,header,.connection,.sectionHead,.outcome,.traceFoot,.runHeading,#verdict,#scope,#stream{
+  display:inline-flex;align-items:center;gap:8px
+}
+button,a,select{font-size:13px;font-weight:550;transition:background .15s,border-color .15s,color .15s}
+button,select{border:1px solid #d5dfe3;border-radius:8px;background:#fff;padding:0 12px;min-height:35px;justify-content:center}
+button:hover,select:hover{background:#f1f7f7;border-color:#afc2c6}
+button:disabled{cursor:default;opacity:.55}
+a{text-decoration:none;color:var(--teal)}
+a:hover{text-decoration:underline}
+svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #1ba99e;outline-offset:3px}
+main:focus{outline:none}
+.sr,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skip:focus{position:fixed;top:6px;left:6px;padding:12px;background:white;z-index:100}
+small,.intro,.hint,.traceFoot,.columns,#clock,#cursor{font-size:12px;color:var(--muted)}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:clamp(22px,2.1vw,32px);line-height:1.22;letter-spacing:-.04em;font-weight:660;overflow-wrap:anywhere}
+h2{font-size:17px;letter-spacing:-.024em;font-weight:640}
+input{min-width:0;width:100%}
+strong,b{font-weight:610}
+.plain,.textBtn,#clear,#loadPlan,#toIssues{border:0;color:var(--teal);padding:0 4px;background:none}
+.plain:hover,.textBtn:hover,#loadPlan:hover,#clear:hover,#toIssues:hover{background:#e6f4f1}
+.square,.plain#copy{height:34px;width:34px;min-height:34px;padding:0;flex:none}
+.plain#copy{color:var(--muted)}
+.primary{background:#08796b;border:1px solid #057366;color:white;border-radius:9px;min-height:39px;padding:0 15px;box-shadow:0 2px 3px #003d3020;white-space:nowrap}
+.primary:hover{background:#056658;color:white}
+aside{position:fixed;z-index:5;inset:0 auto 0 0;width:var(--rail);color:#e6f2f1;background:var(--sidebar);display:flex;flex-direction:column;padding:0 15px;overflow:auto}
+.brand{min-height:83px;font-weight:700;font-size:21px;letter-spacing:-.045em;gap:11px;padding:0 11px;color:#fff}
+.brand svg{width:33px;height:33px;stroke:none}
+aside button,aside a{background:none;color:#c0d0d3;border:1px solid transparent;text-align:left;justify-content:start;min-height:41px;width:100%;gap:12px;font-size:14px;padding:0 12px;font-weight:500;border-radius:8px}
+aside button:hover,aside a:hover{background:#ffffff0d;color:#fff;border-color:transparent;text-decoration:none}
+aside nav{display:grid;gap:4px;grid-template-columns:minmax(0,1fr)}
+#views button[aria-current]{background:#205048;color:#9aefdb;font-weight:600}
+#views svg{width:18px;height:18px}
+.runlist{margin-top:23px;padding:22px 0 12px;border-top:1px solid #ffffff1f;display:flex;flex-direction:column;min-height:155px;flex:1}
+.listtitle{font-size:11px;color:#a8bdc1;font-weight:630;letter-spacing:.12em;text-transform:uppercase;padding:0 9px;display:flex;align-items:center;justify-content:space-between}
+#size{font-size:11px;letter-spacing:0;background:#ffffff14;padding:1px 7px;border-radius:6px;color:#c5d7dd}
+#find{margin:13px 2px 14px;display:flex;align-items:center;gap:7px;border:1px solid #ffffff30;border-radius:8px;background:#091f2580;color:#9eb6bf;padding-left:10px}
+#find:focus-within{border-color:#61e1c7}
+#find input{background:transparent;border:0;outline:0;color:white;height:36px;font-size:13px;padding:0}
+#find input::placeholder{color:#a3b9c0}
+#find button{width:32px;min-height:32px;flex:none;padding:6px;justify-content:center}
+#list{overflow:auto;align-content:start;scrollbar-color:#385258 transparent;scrollbar-width:thin;gap:2px;position:relative}
+#list button{font-size:13px;min-height:38px;gap:10px;padding:0 9px;color:#c6d7db;min-width:0}
+#list button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list button svg{width:15px;height:15px;color:#89a5ac}
+#list button[aria-current]{background:#294148;color:#fff}
+#list button[aria-current] svg{color:#72e3cb}
+#list button:focus-visible{outline-offset:-3px}
+#limit{display:block;color:#bdd0d4;margin:7px 8px}
+.sidefoot{padding:12px 0 18px;border-top:1px solid #ffffff1c}
+.sidefoot div{margin:12px 10px 0;display:flex;align-items:center;justify-content:space-between;color:#a5bcc1;font-size:12px}
+.sidefoot div svg{width:14px}
+#workspace{margin-left:var(--rail)}
+header{display:flex;justify-content:space-between;height:65px;padding:0 var(--pad);background:white;border-bottom:1px solid var(--line);gap:16px}
+.crumb{color:var(--muted);font-size:13px;gap:12px}
+.crumb b{color:var(--ink)}
+.crumb span+span svg{width:12px}
+.connection{gap:16px}
+#status,#stream{font-size:12px;font-weight:560;display:inline-flex;align-items:center;gap:7px;color:var(--muted)}
+#status:before,#stream:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+#status.connected,#stream.live{color:#087662}
+#status.connected:before,#stream.live:before{background:#16b38b;box-shadow:0 0 0 3px #def7ef}
+#status.offline,#stream.paused,.failure{color:var(--red)}
+.recorded,#status.recorded{font-size:12px;font-weight:580;color:#685997;background:#f2effd;border:1px solid #e4dff6;padding:4px 9px;border-radius:20px}
+main{max-width:1480px;margin:auto;padding:32px var(--pad) 56px}
+.heading,.sectionHead,.traceFoot{display:flex;justify-content:space-between;gap:14px}
+.runHeading{min-width:0}
+#run{font-family:inherit;letter-spacing:-.036em}
+.outcome{margin-top:7px;display:flex;gap:14px;font-size:13px;flex-wrap:wrap}
+#verdict{font-weight:550;overflow-wrap:anywhere}
+.success{color:var(--teal)}
+#toIssues{font-size:12px;background:#fff0ea;color:#a5422e;min-height:24px;border-radius:6px;padding:2px 9px}
+#toIssues:after{content:"↗"}
+#cursor{margin-left:auto;font-family:var(--mono);font-size:11px}
+.card,.empty{background:white;border:1px solid var(--line);border-radius:14px;margin-top:20px;box-shadow:0 2px 3px #182e3804;min-width:0}
+.facts{display:grid;grid-template-columns:1fr 1fr 1.1fr;padding:21px 0}
+.facts>div{display:flex;gap:13px;padding:0 clamp(14px,1.65vw,26px);align-items:flex-start;min-width:0;font-size:13px;color:var(--muted);font-weight:500;overflow-wrap:anywhere}
+.facts>div+div{border-left:1px solid var(--line)}
+.facts i{background:#e0f5f0;color:#0b8676;width:35px;height:35px;justify-content:center;border-radius:10px;flex:none}
+.facts i svg{width:20px;height:20px}
+.facts>div:nth-child(2) i{color:#6155ab;background:#f0edfc}
+.facts>div:nth-child(3) i{color:#346acc;background:#e9f1ff}
+.facts strong{display:block;font-size:clamp(17px,1.65vw,24px);line-height:1.2;letter-spacing:-.03em;font-weight:640;color:var(--ink);margin:6px 0 5px}
+.facts small{font-size:12px;font-weight:400}
+.facts .caution,.caution{color:#99600b}
+#loadPlan{display:flex;min-height:23px;font-size:12px;padding:0;text-decoration:underline;text-underline-offset:3px}
+.title{gap:10px}
+.counter{background:#eef3f5;color:#536872;font-size:12px;min-width:23px;padding:2px 7px;border-radius:6px;text-align:center;font-weight:590}
+.sectionHead{padding:17px 22px}
+.segments{display:inline-flex;background:#f2f5f6;padding:3px;border-radius:9px;border:1px solid #e7edef}
+.segments button{color:var(--muted);font-size:12px;border:1px solid transparent;background:none;min-height:28px;white-space:nowrap;padding:0 11px;border-radius:6px;gap:5px}
+.segments button:hover{color:var(--ink)}
+.segments button[aria-pressed=true]{color:var(--ink);background:white;border-color:#dce4e6;box-shadow:0 1px 3px #1020290d}
+#issueCount{font-weight:620;color:#a34838}
+.traceGrid{display:grid;grid-template-columns:minmax(140px,1.2fr) 124px minmax(130px,2.15fr) minmax(76px,.55fr);gap:12px;align-items:center;padding:0 22px}
+.columns,thead{background:var(--soft);font-size:11.5px;letter-spacing:.015em;color:var(--muted);text-align:left}
+.columns{min-height:36px;font-weight:510;border-block:1px solid #e8eef0}
+.traceGrid>:last-child,table :is(td,th):last-child{text-align:right}
+#axis,.distribution{position:relative;display:block;margin-inline:12px}
+#axis span{position:absolute;top:50%;transform:translate(-50%,-50%);font:11px var(--mono);color:#687c87}
+#attempts,.scroll{max-height:465px;overflow:auto;scrollbar-width:thin;scrollbar-color:#c2d3d6 transparent}
+details>summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+#attempts details+details{border-top:1px solid #edf1f2}
+#attempts summary{min-height:50px;padding-block:7px;font-size:13px}
+#attempts summary:hover,#attempts details[open]{background:#f5fbfa}
+#attempts summary:focus-visible{outline-offset:-3px}
+.taskName{display:flex;align-items:center;gap:8px;min-width:0}
+.taskName b{font-family:var(--mono);font-size:12.5px;font-weight:500;overflow-wrap:anywhere}
+.taskName span{font:11px var(--mono);color:var(--muted);padding:2px 5px;background:#f1f5f6;border-radius:4px}
+.taskName svg{width:13px;color:var(--muted);transition:transform .18s}
+details[open] .taskName svg{transform:rotate(90deg)}
+.state{display:flex;align-items:start;flex-direction:column;gap:3px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-weight:600;border-radius:6px;background:#eff3f6;color:#49616b;font-size:11px;line-height:1.5;padding:3px 8px;white-space:nowrap}
+.badge svg{width:13px;height:13px;stroke-width:2}
+.good{background:#e2f6ee;color:#07745b}
+.bad{background:#ffebec;color:#af343c}
+.warn{background:#fff4db;color:#895006}
+.neutral,.start{background:#eaf2ff;color:#315f9b}
+.usage{background:#f1eeff;color:#6353ac}
+.gap{font-size:11px;color:#8c5109;overflow-wrap:anywhere}
+.distribution{height:24px;display:flex;align-items:center;background:linear-gradient(#edf2f4,#edf2f4) center / 100% 3px no-repeat}
+.bar{position:absolute;left:calc((100% - 10px) * var(--from) / var(--length));width:calc((100% - 10px) * var(--span) / var(--length));height:12px;border-radius:4px;background:#72d3bb;box-shadow:0 0 0 1px #51b89e inset;margin-left:5px}
+.bar i{height:10px;width:10px;position:absolute;transform:translateX(-50%);background:#087c66;border-radius:50%;top:1px;border:2px solid white;box-shadow:0 0 0 1px #1aa788}
+.bar.bad{background:#ffa6a1;box-shadow:0 0 0 1px #e8817d inset}
+.bar.bad i{background:#ce4347;box-shadow:0 0 0 1px #da6266}
+.bar.warn{background:#f7c675;box-shadow:0 0 0 1px #dda344 inset}
+.bar.warn i{background:#9d660f;box-shadow:0 0 0 1px #cb932f}
+.sequence{padding:0 24px 14px 44px}
+.sequence ol{padding-left:15px;border-left:2px solid #badeD6;list-style:none;font:12px/2 var(--mono);overflow-wrap:anywhere;margin:0 0 7px}
+.traceFoot{padding:11px 22px;border-top:1px solid #e5edef}
+.key{display:inline-flex;align-items:center;gap:6px}
+.key i{height:7px;width:7px;background:#0a8776;border-radius:50%;box-shadow:0 0 0 3px #e1f7f1}
+.tools{gap:8px}
+#kind{font-size:12px;max-width:170px}
+#hold[aria-pressed=true]{background:#fff6de;color:#895006}
+#filterBar{display:flex;justify-content:space-between;align-items:center;padding:8px 22px;color:#0b635b;background:#edf9f6}
+#scope{overflow-wrap:anywhere}
+#clear{white-space:nowrap}
+.journal{scroll-margin-top:16px}
+#download{font-size:12px;min-height:27px}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;table-layout:fixed}
+thead{position:sticky;top:0;z-index:1}
+th{font-weight:530}
+th,td{border-block:1px solid #e8eef0;padding:10px}
+th:first-child,td:first-child{padding-left:22px}
+th:last-child,td:last-child{padding-right:22px}
+td{overflow-wrap:anywhere}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--soft)}
+td:first-child,.journal td:nth-child(2){font:12.5px var(--mono)}
+.journal td:first-child{color:var(--teal)}
+.journal td:first-child:before{content:"#"}
+.journal th:first-child{width:13%}
+.journal th:nth-child(2){width:26%}
+.journal th:nth-child(3){width:13%}
+.journal th:nth-child(4){width:10%}
+.journal th:nth-child(5){width:23%}
+.journal .badge{font-family:var(--mono);font-size:11px;letter-spacing:.012em}
+.hint{padding:15px 22px}
+.message{margin-top:15px;padding:12px 16px;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+#streamAlert button{flex:none;color:#74450b;border-color:#e7c889}
+#held{margin:0;border-radius:0}
+.noRows{text-align:center;color:var(--muted);font-size:13px;padding:28px 18px}
+#toast{position:fixed;z-index:20;bottom:24px;left:50%;transform:translateX(-50%);background:#0d353a;color:white;border-radius:8px;padding:10px 18px}
+.empty{max-width:650px;margin:9vh auto;padding:55px 24px;text-align:center}
+.empty>svg{width:200px;height:104px;stroke:none;fill:initial;margin-bottom:18px}
+.empty p{color:var(--muted);margin:12px auto 22px;max-width:360px}
+.empty .cmd{font-family:var(--mono)}
+#emptyActions>p{margin:28px 0 8px;max-width:none;font-size:12px}
+.intro{margin-top:10px;font-size:14px;max-width:650px;line-height:1.6}
+.metrics,dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;overflow:hidden;background:var(--line)}
+.metrics>div,dl div{background:white;padding:22px;display:grid;gap:6px}
+.metrics span,dt{color:var(--muted);font-size:13px}
+.metrics b{font-size:24px}
+meter{width:100%;height:12px;accent-color:var(--teal)}
+.info{padding:22px}
+.info .sectionHead{padding:0}
+dl{grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0;gap:15px;background:none}
+dl div{background:var(--soft);border-radius:8px;padding:13px}
+dd{font-size:17px;font-weight:600}
+#audits{margin-top:14px}
+#audits button{width:100%;justify-content:flex-start;border:0;padding:10px 0;text-align:left;overflow-wrap:anywhere}
+#audits button small{margin-left:auto}
+#blocks{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;margin:28px 0}
+#blocks span{padding:22px 0;background:var(--mint);border-radius:9px;color:var(--teal);font:13px var(--mono);display:grid;gap:8px;justify-items:center}
+#blocks .absent{background:#fff0f0;color:var(--red);border:1px dashed #daa2a0}
+#blocks svg{width:22px;height:22px}
+#recoveryOutcome,#record strong{font-size:18px;letter-spacing:-.02em;font-weight:600}
+#record,#drill{margin-top:12px;color:var(--muted)}
+#drill summary{color:var(--teal);padding:8px 0;font-weight:550}
+#drill ul{font:12px/1.8 var(--mono);overflow-wrap:anywhere;padding-left:17px}
+.heading,.sectionHead,.traceFoot{flex-wrap:wrap}
+.heading .runHeading{flex:1 1 165px}
+#scope,.message,.metrics div,dl div{min-width:0;overflow-wrap:anywhere}
+#closeMenu{margin-left:auto;justify-content:center}
+#closeMenu svg{stroke:currentColor;width:20px;height:20px}
+#scrim{position:fixed;inset:0;background:#081e29a8;z-index:4}
+.menuOpen{overflow:hidden}
+@media(max-width:1100px){
+  :root{--rail:207px;--pad:18px}
+  .facts i{display:none}
+  .traceGrid{grid-template-columns:minmax(130px,1.2fr) 107px minmax(110px,2fr) 70px;gap:8px}
+  .journal th:nth-child(5){width:26%}
+  .journal th:nth-child(2){width:21%}
+  th,td{padding:9px 5px}
+  th:first-child,td:first-child{padding-left:12px}
+  th:last-child,td:last-child{padding-right:12px}
+}
+@media(max-width:840px){
+  :root{--rail:min(290px,90vw)}
+  .mobile:not([hidden]){display:inline-flex!important}
+  aside{transform:translateX(-100%)}
+  .menuOpen aside{transform:none}
+  #workspace{margin:0}
+  header{height:56px;gap:10px}
+  .connection{margin-left:auto;gap:9px}
+  .brand{min-height:64px}
+  #find input{font-size:16px}
+  #list button{min-height:44px}
+  main{padding-block:20px 38px}
+}
+@media(max-width:660px){
+  :root{--pad:12px}
+  .desktop{display:none!important}
+  h1{font-size:21px}
+  h2{font-size:16px}
+  .heading{gap:6px}
+  .heading .runHeading{flex-basis:100%;justify-content:space-between}
+  #detail{position:relative}
+  #verify{font-size:12px;padding:0 9px;min-height:35px}
+  .outcome{gap:6px 10px;font-size:12px}
+  #cursor{margin:0}
+  .card{margin-top:14px;border-radius:11px}
+  .facts{padding:14px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .facts>div{font-size:11px;padding:0 9px;line-height:1.35}
+  .facts small,#loadPlan{font-size:11px}
+  .facts strong{font-size:15px}
+  .sectionHead{padding:13px 12px;gap:10px}
+  .segments{width:100%}
+  .segments button{flex:1;padding:0 5px;min-height:34px}
+  .traceGrid{grid-template-columns:minmax(0,1fr) auto 61px;gap:4px;padding:0 12px}
+  .columns{display:grid;min-height:30px;font-size:11px}
+  #axis{display:none}
+  .columns>span:nth-child(2){width:97px}
+  .columns>span:last-child{font-size:11px}
+  .distribution{grid-column:1/-1;grid-row:2;height:16px;margin:0}
+  .traceGrid>:last-child{grid-column:3;grid-row:1;font-size:12px}
+  #attempts summary{padding-block:10px;border-top:1px solid #edf1f2}
+  .taskName{gap:5px}
+  .taskName b{font-size:12px}
+  .sequence{padding:0 13px 8px 22px}
+  .traceFoot,.hint,#filterBar{padding:10px 12px;font-size:11px;gap:6px}
+  .tools{flex-wrap:wrap}
+  #kind,#hold{max-width:155px;min-height:38px}
+  .badge{padding:3px 6px}
+  table,tbody{display:block}
+  thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:10px 12px;gap:6px;border-top:1px solid var(--line)}
+  td,td:first-child,td:last-child{border:0;padding:0;font-size:12px}
+  .journal tr{grid-template-columns:auto minmax(0,1fr) auto auto}
+  .journal td:nth-child(3):before{content:"Attempt "}
+  .journal td:nth-child(4):before{content:"Seq "}
+  .journal td:nth-child(5){grid-column:1/3}
+  .journal td:nth-child(6){grid-column:3/5}
+  td:last-child:after{content:" tokens";color:var(--muted)}
+  .results td:nth-child(2){text-align:right}
+  .message{padding:10px;font-size:12px;flex-wrap:wrap}
+  .info,.metrics>div{padding:13px}
+  .metrics b{font-size:18px}
+  dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #blocks{grid-template-columns:repeat(4,1fr)}
+  #blocks span{padding:12px 0}
+  .empty{padding:26px 10px;margin-top:18px}
+}
+@media(max-width:370px){
+  .facts{display:block;padding:0 12px}
+  .facts>div{padding:9px 0}
+  .facts>div+div{border:0;border-top:1px solid var(--line)}
+  .facts strong{margin:0 0 0 6px;display:inline}
+  .facts small{display:block}
+  .connection,.crumb,header{gap:6px}
+  #status,.crumb{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+#list.muted button[aria-current]:not(:hover){background:none;color:#c6d7db}
+#list.muted button[aria-current] svg{color:#89a5ac}
+.traceGrid>:last-child{overflow-wrap:anywhere}
+#audits button{flex-wrap:wrap}
+#audits button span{min-width:0}
+.results .badge{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:660px){
+  #attempts summary .state{width:97px}
+  .taskName span{flex:none}
+  .traceGrid>span:last-child{min-width:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to workspace</a>
+<div id="scrim" hidden></div>
+<aside id="sidebar" aria-label="Workspace navigation">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#61e1c7"/><path d="M5 19h6l4-10 6 18 4-11 2 3h4" fill="none" stroke="#102d31" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/></svg>AgentDesk<button id="closeMenu" class="square mobile" aria-label="Close navigation" data-icon="x"></button></div>
+<nav id="views" aria-label="Views">
+<button data-view="monitor" aria-current="page" data-icon="activity">Run monitor</button>
+<button data-view="service" data-icon="server">Service health</button>
+<button data-view="recovery" data-icon="restore">Recovery drill</button>
+</nav>
+<div class="runlist">
+<div class="listtitle">Runs <span id="size">0</span></div>
+<form id="find"><span data-icon="search"></span><input id="search" type="search" aria-label="Find a run by ID" placeholder="Find a run by ID" maxlength="64" autocomplete="off" required pattern="[A-Za-z0-9_\-]+"><button title="Open exact ID" aria-label="Open exact ID" data-icon="arrow"></button></form>
+<nav id="list" aria-label="Run IDs"></nav><small id="limit"></small>
+</div>
+<div class="sidefoot"><a href="/?sample" id="example" data-icon="play">Explore sample</a>
+<div><span data-icon="lock">Read-only</span><span>v0.5.1</span></div></div>
+</aside>
+<div id="workspace">
+<header><button class="square mobile" id="menu" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button>
+<div class="crumb"><span class="desktop" data-icon="grid">Workspace</span><span class="desktop" data-icon="chevron"></span><b id="currentView">Run monitor</b></div>
+<div class="connection"><span id="status" role="status">Connecting</span><span id="clock" class="desktop"></span><button class="square" id="refresh" title="Refresh and reconnect" aria-label="Refresh and reconnect" data-icon="refresh"></button></div></header>
+<main id="content" tabindex="-1">
+<div id="notice" class="message bad" role="alert" hidden></div>
+<div id="toast" role="status" hidden></div>
+<section id="monitor">
+<div id="empty" class="empty">
+<svg viewBox="0 0 200 104" width="200" aria-hidden="true"><g fill="#fff" stroke="#c8d9db"><rect x="19" y="5" width="162" height="94" rx="12"/><path stroke-dasharray="3 4" d="M57 14v76m44-76v76m44-76v76"/></g><g stroke-width="10" stroke-linecap="round"><path stroke="#64c7b4" d="M41 28h68"/><path stroke="#91a5db" d="M71 52h65"/><path stroke="#259985" d="M105 76h53"/></g></svg>
+<h1 id="emptyTitle">Loading runs…</h1>
+<p id="emptyText">Looking for workflow receipts on the local service.</p>
+<div id="emptyActions" hidden><a class="primary" href="/?sample" data-icon="play">Explore sample run</a>
+<p>Or run this command in another terminal</p>
+<button id="command" class="cmd" data-icon="copy">./agentdesk walkthrough</button></div></div>
+<article id="detail" hidden>
+<div class="heading"><div class="runHeading"><h1 id="run"></h1><button class="plain" id="copy" title="Copy run ID" aria-label="Copy run ID" data-icon="copy"></button></div>
+<button id="verify" class="primary" data-icon="shield">Verify journal</button></div>
+<div class="outcome"><span id="verdict" role="status"></span><button id="toIssues" hidden></button><span id="cursor">Snapshot</span></div>
+<div class="message warn" id="streamAlert" role="status" hidden><span></span><button id="reconnect" data-icon="refresh">Reconnect</button></div>
+<div class="message" id="check" role="status" hidden></div>
+<div class="message warn" id="sync" role="status" hidden></div>
+<div id="summary" hidden>
+<section class="facts card" id="facts" aria-label="Snapshot summary">
+<div><i data-icon="history"></i><div>Observed history<strong id="history"></strong><small id="gaps"></small></div></div>
+<div><i data-icon="layers"></i><div>Mapped spans<strong id="coverage">Unknown</strong><small id="coverageNote">No verified mapping</small>
+<button id="loadPlan" hidden>Load local plan</button><input id="mapFile" type="file" accept=".json" hidden></div></div>
+<div><i data-icon="coins"></i><div>Observed tokens<strong id="usage"></strong><small id="unknown"></small></div></div>
+</section>
+<section class="card trace">
+<div class="sectionHead"><div class="title"><h2>Execution trace</h2><span class="counter" id="attemptCount"></span></div>
+<div class="segments" aria-label="Trace view" role="group"><button id="all" aria-pressed="true">All attempts</button><button id="issues" aria-pressed="false">Issues <span id="issueCount"></span></button><button id="byTask" aria-pressed="false">By task</button></div></div>
+<div id="traceBody">
+<div class="traceGrid columns"><span>Task / attempt</span><span>Outcome</span><div id="axis"></div><span>Tokens</span></div>
+<div id="attempts"></div>
+<div id="noAttempts" class="noRows" hidden></div>
+<div class="traceFoot"><span class="key"><i></i>Receipt order<span class="desktop"> · Not elapsed time</span></span><span id="progress"></span></div>
+</div>
+<div id="taskBody" hidden><table class="results"><thead><tr><th>Task</th><th>Latest outcome</th><th>History</th><th>Observed tokens</th></tr></thead><tbody id="tasks"></tbody></table>
+<p class="hint">Latest uses the highest observed attempt number. Token totals include earlier attempts and exclude unreported usage.</p></div>
+</section>
+<section class="card journal" id="journal">
+<div class="sectionHead"><div class="title"><h2>Event journal</h2><span id="stream">Connecting</span></div>
+<div class="tools"><select id="kind" aria-label="Filter journal by event"><option value="">All events</option><option value="FAILED">Failures</option><option value="SUCCEEDED">Successes</option><option value="START">Starts</option><option value="USAGE">All usage</option><option value="USAGE_UNKNOWN">Unknown usage</option></select>
+<button id="hold" aria-pressed="false" data-icon="pause">Pause</button></div></div>
+<div id="filterBar" hidden><span id="scope"></span><button id="clear" data-icon="x">Clear filters</button></div>
+<div id="held" class="message warn" hidden></div>
+<div class="scroll"><table><thead><tr><th>Cursor</th><th>Task</th><th>Attempt</th><th>Seq</th><th>Event</th><th>Tokens</th></tr></thead><tbody id="events"></tbody></table></div>
+<div id="noEvents" class="noRows" hidden></div>
+<div class="traceFoot"><span id="window"></span><button class="plain" id="download" data-icon="download">Export JSON</button></div>
+</section>
+</div></article>
+</section>
+<section id="service" hidden>
+<div class="heading"><h1>Service health</h1><a href="/actuator/prometheus" id="prometheus" data-icon="external">Prometheus</a></div>
+<p class="intro" id="serviceInfo">Local JVM metrics · Updates every 5 seconds</p>
+<div class="card metrics">
+<div><span data-icon="activity">Admitted writes</span><b id="admit">—</b><small id="busy">Since startup</small></div>
+<div><span data-icon="database">Database pool</span><b id="pool">—</b><small id="waiting"></small><meter id="poolMeter" min="0" max="1" value="0" aria-label="Active connections"></meter></div>
+<div><span data-icon="server">JVM heap</span><b id="heap">—</b><small id="heapMax"></small><meter id="heapMeter" min="0" max="1" value="0" aria-label="Heap used"></meter></div>
+<div><span data-icon="shield">Integrity checks</span><b id="count">—</b><small id="worker"></small></div></div>
+<section class="card info"><h2>Stream delivery</h2><dl id="transport"></dl><small>Counts are local to this JVM. The stream limit is 32 connections.</small></section>
+<section class="card info" id="scans"><h2>Recent integrity scans</h2><div id="audits"></div></section>
+</section>
+<section id="recovery" hidden>
+<div class="heading"><h1>Recovery drill</h1><span class="recorded">Recorded · v0.4</span></div>
+<p class="intro">An older backup passed journal verification. Compare it with separately saved acknowledgments to see what was missing.</p>
+<section class="card info recording">
+<div class="sectionHead"><h2>Confirmed events</h2><div class="segments" role="group" aria-label="Recovery step"><button id="before" aria-pressed="true">Before repair</button><button id="after" aria-pressed="false">After repair</button></div></div>
+<div id="blocks" aria-hidden="true"></div><p id="recoveryOutcome" role="status"></p>
+<p id="record">Loading recorded results…</p>
+<details id="drill" hidden><summary>Inspect the recording</summary><p id="evidence"></p><ul id="missing"></ul><a id="rawRecord" href="/restore.jsonl" download>Download source JSONL ↓</a></details>
+</section>
+<p class="intro">This example uses a synthetic workflow. Switching steps only changes this view. No data in your service is modified.</p></section>
+</main>
+</div>
+<script>window.agentDeskArchive={"data": {"/runs/research-pipeline-07": {"runId": "research-pipeline-07", "cursor": 18, "complete": true, "observedTokens": 2848, "hasUnknownUsage": true, "minimumEventsToComplete": 18, "capacityExceeded": false, "tasks": [{"taskId": "coordinator", "parentId": null, "latestAttempt": 1, "status": "SUCCEEDED", "complete": true, "observedTokens": 364, "gaps": []}, {"taskId": "draft", "parentId": "coordinator", "latestAttempt": 1, "status": "SUCCEEDED", "complete": true, "observedTokens": 963, "gaps": []}, {"taskId": "research", "parentId": "coordinator", "latestAttempt": 1, "status": "SUCCEEDED", "complete": true, "observedTokens": 854, "gaps": []}, {"taskId": "retrieval", "parentId": "coordinator", "latestAttempt": 2, "status": "SUCCEEDED", "complete": true, "observedTokens": 523, "gaps": []}, {"taskId": "review", "parentId": "coordinator", "latestAttempt": 1, "status": "SUCCEEDED", "complete": true, "observedTokens": 144, "gaps": []}]}, "/runs/research-pipeline-07/verify": {"runId": "research-pipeline-07", "committedCursor": 18, "tailCursor": 18, "eventCount": 18, "manifestValid": true, "watermarkValid": true, "cursorsContinuous": true, "journalValid": true, "projectionValid": true, "replayMatches": true, "valid": true}, "/runs/research-pipeline-07/plan": {"tasks": [{"taskId": "coordinator", "parentId": null}, {"taskId": "draft", "parentId": "coordinator"}, {"taskId": "research", "parentId": "coordinator"}, {"taskId": "retrieval", "parentId": "coordinator"}, {"taskId": "review", "parentId": "coordinator"}], "sourceDigest": null}, "/runs/research-pipeline-07/stream": [{"eventId": "coordinator-1-1", "taskId": "coordinator", "attempt": 1, "seq": 1, "kind": "START", "tokens": 0}, {"eventId": "research-1-1", "taskId": "research", "attempt": 1, "seq": 1, "kind": "START", "tokens": 0}, {"eventId": "retrieval-1-1", "taskId": "retrieval", "attempt": 1, "seq": 1, "kind": "START", "tokens": 0}, {"eventId": "retrieval-1-2", "taskId": "retrieval", "attempt": 1, "seq": 2, "kind": "USAGE_UNKNOWN", "tokens": 0}, {"eventId": "retrieval-1-3", "taskId": "retrieval", "attempt": 1, "seq": 3, "kind": "FAILED", "tokens": 0}, {"eventId": "retrieval-2-1", "taskId": "retrieval", "attempt": 2, "seq": 1, "kind": "START", "tokens": 0}, {"eventId": "research-1-2", "taskId": "research", "attempt": 1, "seq": 2, "kind": "USAGE", "tokens": 854}, {"eventId": "research-1-3", "taskId": "research", "attempt": 1, "seq": 3, "kind": "SUCCEEDED", "tokens": 0}, {"eventId": "retrieval-2-2", "taskId": "retrieval", "attempt": 2, "seq": 2, "kind": "USAGE", "tokens": 523}, {"eventId": "retrieval-2-3", "taskId": "retrieval", "attempt": 2, "seq": 3, "kind": "SUCCEEDED", "tokens": 0}, {"eventId": "draft-1-1", "taskId": "draft", "attempt": 1, "seq": 1, "kind": "START", "tokens": 0}, {"eventId": "draft-1-2", "taskId": "draft", "attempt": 1, "seq": 2, "kind": "USAGE", "tokens": 963}, {"eventId": "review-1-1", "taskId": "review", "attempt": 1, "seq": 1, "kind": "START", "tokens": 0}, {"eventId": "draft-1-3", "taskId": "draft", "attempt": 1, "seq": 3, "kind": "SUCCEEDED", "tokens": 0}, {"eventId": "review-1-2", "taskId": "review", "attempt": 1, "seq": 2, "kind": "USAGE", "tokens": 144}, {"eventId": "review-1-3", "taskId": "review", "attempt": 1, "seq": 3, "kind": "SUCCEEDED", "tokens": 0}, {"eventId": "coordinator-1-2", "taskId": "coordinator", "attempt": 1, "seq": 2, "kind": "USAGE", "tokens": 364}, {"eventId": "coordinator-1-3", "taskId": "coordinator", "attempt": 1, "seq": 3, "kind": "SUCCEEDED", "tokens": 0}], "/runs/support-retry-02": {"runId": "support-retry-02", "cursor": 5, "complete": true, "observedTokens": 0, "hasUnknownUsage": true, "minimumEventsToComplete": 5, "capacityExceeded": false, "tasks": [{"taskId": "answer", "parentId": "lead", "latestAttempt": 1, "status": "FAILED", "complete": true, "observedTokens": 0, "gaps": []}, {"taskId": "lead", "parentId": null, "latestAttempt": 1, "status": "SUCCEEDED", "complete": true, "observedTokens": 0, "gaps": []}]}, "/runs/support-retry-02/verify": {"runId": "support-retry-02", "committedCursor": 5, "tailCursor": 5, "eventCount": 5, "manifestValid": true, "watermarkValid": true, "cursorsContinuous": true, "journalValid": true, "projectionValid": true, "replayMatches": true, "valid": true}, "/runs/support-retry-02/plan": {"tasks": [{"taskId": "answer", "parentId": "lead"}, {"taskId": "lead", "parentId": null}], "sourceDigest": "856350801d895bef201fc301c73029614c2db4784e9b2564862a36d1712066b2"}, "/runs/support-retry-02/stream": [{"eventId": "span_111111111111111111111111-1", "taskId": "lead", "attempt": 1, "seq": 1, "kind": "START", "tokens": 0}, {"eventId": "span_111111111111111111111111-2", "taskId": "lead", "attempt": 1, "seq": 2, "kind": "SUCCEEDED", "tokens": 0}, {"eventId": "span_222222222222222222222222-1", "taskId": "answer", "attempt": 1, "seq": 1, "kind": "START", "tokens": 0}, {"eventId": "span_222222222222222222222222-2", "taskId": "answer", "attempt": 1, "seq": 2, "kind": "USAGE_UNKNOWN", "tokens": 0}, {"eventId": "span_222222222222222222222222-3", "taskId": "answer", "attempt": 1, "seq": 3, "kind": "FAILED", "tokens": 0}], "/runs/support-retry-03": {"runId": "support-retry-03", "cursor": 8, "complete": true, "observedTokens": 42, "hasUnknownUsage": true, "minimumEventsToComplete": 8, "capacityExceeded": false, "tasks": [{"taskId": "answer", "parentId": "lead", "latestAttempt": 2, "status": "SUCCEEDED", "complete": true, "observedTokens": 42, "gaps": []}, {"taskId": "lead", "parentId": null, "latestAttempt": 1, "status": "SUCCEEDED", "complete": true, "observedTokens": 0, "gaps": []}]}, "/runs/support-retry-03/verify": {"runId": "support-retry-03", "committedCursor": 8, "tailCursor": 8, "eventCount": 8, "manifestValid": true, "watermarkValid": true, "cursorsContinuous": true, "journalValid": true, "projectionValid": true, "replayMatches": true, "valid": true}, "/runs/support-retry-03/plan": {"tasks": [{"taskId": "answer", "parentId": "lead"}, {"taskId": "lead", "parentId": null}], "sourceDigest": "856350801d895bef201fc301c73029614c2db4784e9b2564862a36d1712066b2"}, "/runs/support-retry-03/stream": [{"eventId": "span_111111111111111111111111-1", "taskId": "lead", "attempt": 1, "seq": 1, "kind": "START", "tokens": 0}, {"eventId": "span_111111111111111111111111-2", "taskId": "lead", "attempt": 1, "seq": 2, "kind": "SUCCEEDED", "tokens": 0}, {"eventId": "span_222222222222222222222222-1", "taskId": "answer", "attempt": 1, "seq": 1, "kind": "START", "tokens": 0}, {"eventId": "span_222222222222222222222222-2", "taskId": "answer", "attempt": 1, "seq": 2, "kind": "USAGE_UNKNOWN", "tokens": 0}, {"eventId": "span_222222222222222222222222-3", "taskId": "answer", "attempt": 1, "seq": 3, "kind": "FAILED", "tokens": 0}, {"eventId": "span_333333333333333333333333-1", "taskId": "answer", "attempt": 2, "seq": 1, "kind": "START", "tokens": 0}, {"eventId": "span_333333333333333333333333-2", "taskId": "answer", "attempt": 2, "seq": 2, "kind": "USAGE", "tokens": 42}, {"eventId": "span_333333333333333333333333-3", "taskId": "answer", "attempt": 2, "seq": 3, "kind": "SUCCEEDED", "tokens": 0}], "/runs/report-ingestion-11": {"runId": "report-ingestion-11", "cursor": 4, "complete": false, "observedTokens": 202, "hasUnknownUsage": false, "minimumEventsToComplete": 5, "capacityExceeded": false, "tasks": [{"taskId": "extract", "parentId": null, "latestAttempt": 1, "status": "SUCCEEDED", "complete": true, "observedTokens": 202, "gaps": []}, {"taskId": "summarize", "parentId": "extract", "latestAttempt": 1, "status": "RUNNING", "complete": false, "observedTokens": 0, "gaps": [{"attempt": 1, "missingSeq": [], "missingTerminal": true}]}]}, "/runs/report-ingestion-11/verify": {"runId": "report-ingestion-11", "committedCursor": 4, "tailCursor": 4, "eventCount": 4, "manifestValid": true, "watermarkValid": true, "cursorsContinuous": true, "journalValid": true, "projectionValid": true, "replayMatches": true, "valid": true}, "/runs/report-ingestion-11/plan": {"tasks": [{"taskId": "extract", "parentId": null}, {"taskId": "summarize", "parentId": "extract"}], "sourceDigest": null}, "/runs/report-ingestion-11/stream": [{"eventId": "extract-1-1", "taskId": "extract", "attempt": 1, "seq": 1, "kind": "START", "tokens": 0}, {"eventId": "extract-1-2", "taskId": "extract", "attempt": 1, "seq": 2, "kind": "USAGE", "tokens": 202}, {"eventId": "extract-1-3", "taskId": "extract", "attempt": 1, "seq": 3, "kind": "SUCCEEDED", "tokens": 0}, {"eventId": "summarize-1-1", "taskId": "summarize", "attempt": 1, "seq": 1, "kind": "START", "tokens": 0}], "/runs/weekly-digest-04": {"runId": "weekly-digest-04", "cursor": 6, "complete": true, "observedTokens": 869, "hasUnknownUsage": false, "minimumEventsToComplete": 6, "capacityExceeded": false, "tasks": [{"taskId": "planner", "parentId": null, "latestAttempt": 1, "status": "SUCCEEDED", "complete": true, "observedTokens": 87, "gaps": []}, {"taskId": "writer", "parentId": "planner", "latestAttempt": 1, "status": "SUCCEEDED", "complete": true, "observedTokens": 782, "gaps": []}]}, "/runs/weekly-digest-04/verify": {"runId": "weekly-digest-04", "committedCursor": 6, "tailCursor": 6, "eventCount": 6, "manifestValid": true, "watermarkValid": true, "cursorsContinuous": true, "journalValid": true, "projectionValid": true, "replayMatches": true, "valid": true}, "/runs/weekly-digest-04/plan": {"tasks": [{"taskId": "planner", "parentId": null}, {"taskId": "writer", "parentId": "planner"}], "sourceDigest": null}, "/runs/weekly-digest-04/stream": [{"eventId": "planner-1-1", "taskId": "planner", "attempt": 1, "seq": 1, "kind": "START", "tokens": 0}, {"eventId": "planner-1-2", "taskId": "planner", "attempt": 1, "seq": 2, "kind": "USAGE", "tokens": 87}, {"eventId": "planner-1-3", "taskId": "planner", "attempt": 1, "seq": 3, "kind": "SUCCEEDED", "tokens": 0}, {"eventId": "writer-1-1", "taskId": "writer", "attempt": 1, "seq": 1, "kind": "START", "tokens": 0}, {"eventId": "writer-1-2", "taskId": "writer", "attempt": 1, "seq": 2, "kind": "USAGE", "tokens": 782}, {"eventId": "writer-1-3", "taskId": "writer", "attempt": 1, "seq": 3, "kind": "SUCCEEDED", "tokens": 0}], "/ops/overview": {"heapMax": 4294967296, "waiting": 0, "runIds": ["report-ingestion-11", "research-pipeline-07", "support-retry-02", "support-retry-03", "weekly-digest-04"], "writes": {"writeGuard": true, "trackedRuns": 0, "admittedWrites": 10, "admissionRejections": 0, "lockTimeouts": 0}, "poolLimit": 10, "connections": 0, "heapBytes": 37238504, "subscribers": 0, "uptimeMs": 1857}, "/ops/audit": {"enabled": false, "intervalMs": 5000, "checked": 0, "invalid": 0, "errors": 0, "latest": []}, "/stream-stats": {"mode": "poll", "queries": 5, "empty": 0, "ready": true, "received": 0, "published": 0, "failures": 0, "dropped": 0, "active": 0, "trackedRuns": 0}}, "plan": "{\"spans\":[{\"attempt\":1,\"parentSpanId\":null,\"spanId\":\"span_111111111111111111111111\",\"taskId\":\"lead\",\"type\":\"agent\"},{\"attempt\":1,\"parentSpanId\":\"span_111111111111111111111111\",\"spanId\":\"span_222222222222222222222222\",\"taskId\":\"answer\",\"type\":\"generation\"},{\"attempt\":2,\"parentSpanId\":\"span_111111111111111111111111\",\"spanId\":\"span_333333333333333333333333\",\"taskId\":\"answer\",\"type\":\"generation\"}],\"tasks\":[{\"parentId\":\"lead\",\"taskId\":\"answer\"},{\"parentId\":null,\"taskId\":\"lead\"}],\"traceId\":\"trace_11aa22bb33cc44dd55ee66ff77889900\"}", "restore": "{\"test\":\"stale\",\"valid\":false,\"reason\":\"mismatch\",\"missing\":[{\"run\":\"restore\",\"eventId\":\"span_333333333333333333333333-2\"},{\"run\":\"restore\",\"eventId\":\"span_333333333333333333333333-3\"}],\"conflicts\":[],\"unconfirmed\":[],\"unexpected\":[],\"missingRuns\":[],\"resetCursor\":true,\"confirmedMissingCount\":2,\"sealId\":\"62b4b396569645968966d5dc1c4733b8\",\"eventCount\":8,\"runCount\":1,\"verifiedJournals\":1,\"coverage\":\"sealed SDK runs only\",\"migratedClone\":false,\"restoreMs\":1000.21,\"throughCheckMs\":2558.69}\n{\"test\":\"blocked\",\"corruptBackup\":true,\"missingPin\":true,\"oldSeal\":true,\"readonly\":true}\n{\"test\":\"resync\",\"cursor\":8,\"resetCursor\":true,\"unknown\":true,\"tokens\":42}\n{\"test\":\"repaired\",\"valid\":true,\"reason\":\"matched\",\"missing\":[],\"conflicts\":[],\"unconfirmed\":[],\"unexpected\":[],\"missingRuns\":[],\"resetCursor\":true,\"confirmedMissingCount\":0,\"sealId\":\"62b4b396569645968966d5dc1c4733b8\",\"eventCount\":8,\"runCount\":1,\"verifiedJournals\":1,\"coverage\":\"sealed SDK runs only\",\"migratedClone\":false,\"restoreMs\":1025.05,\"throughCheckMs\":4108.68}\n{\"test\":\"counterexamples\",\"missingRunEvents\":8,\"sameCursorConflicts\":1,\"pendingBlocked\":true}\n{\"test\":\"migration\",\"fromSchema\":\"0.3\",\"sourceUntouched\":true,\"valid\":true,\"reason\":\"matched\",\"missing\":[],\"conflicts\":[],\"unconfirmed\":[],\"unexpected\":[],\"missingRuns\":[],\"resetCursor\":true,\"confirmedMissingCount\":0,\"sealId\":\"62b4b396569645968966d5dc1c4733b8\",\"eventCount\":8,\"runCount\":1,\"verifiedJournals\":1,\"coverage\":\"sealed SDK runs only\",\"migratedClone\":true,\"restoreMs\":977.45,\"throughCheckMs\":8571.04}\n{\"test\":\"complete\",\"legacyWithoutDigestRefused\":true}\n"};</script><script>"use strict";
+const el = id => document.getElementById(id);
+const set = (id, text) => { el(id).textContent = text };
+const paths = {
+  x:"M6 6l12 12M18 6L6 18",menu:"M3 5h18M3 12h18M3 19h18",
+  activity:"M2 12h5l3-9 5 18 3-9h4",server:"M3 3h18v7H3zM3 14h18v7H3zM7 6.5h1M7 17.5h1",
+  restore:"M3 4v6h6M3.6 9a9 9 0 1 1 .6 8M12 7v5l3 2",
+  arrow:"M4 12h16m-6-6 6 6-6 6",search:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6",
+  play:"M9 7l8 5-8 5zM22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z",pause:"M8 5v14m8-14v14",
+  lock:"M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3",grid:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  chevron:"M9 5l7 7-7 7",refresh:"M20 4v6h-6M4 20v-6h6M20 10a8 8 0 0 0-15-2M4 14a8 8 0 0 0 15 2",
+  copy:"M9 9h11v12H9zM15 6V3H4v12h2",shield:"M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8.5 11.5l2.5 2.5 4.5-5",
+  history:"M3 4v6h6M3.6 9a9 9 0 1 1 .6 8M8.5 12l2.5 2.5 4.5-5",
+  layers:"M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5",
+  coins:"M17 6c0 5-14 5-14 0s14-5 14 0ZM3 6v5c0 2 3 3 6 3M3 11v5q0 3 6 3M17 6v2m5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 1 1 11 0Z",
+  download:"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",external:"M14 3h7v7m0-7L10 14m0-9H4v15h15v-6",
+  database:"M21 6c0 5-18 5-18 0s18-5 18 0ZM3 6v12c0 5 18 5 18 0V6M3 12c0 5 18 5 18 0",
+  run:"M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10",ok:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6",
+  fail:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9 9l6 6m0-6-6 6",
+  warn:"M12 3 2 21h20zM12 10v4m0 3v.1",wait:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l4 2"
+};
+function icon(key) {
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 24 24");
+  svg.setAttribute("aria-hidden","true");
+  const path=document.createElementNS(svg.namespaceURI,"path");
+  path.setAttribute("d",paths[key]);
+  svg.append(path);
+  return svg;
+}
+document.querySelectorAll("[data-icon]").forEach(n=>n.prepend(icon(n.dataset.icon)));
+const node=(tag,text="",css="")=>{
+  const n=document.createElement(tag);
+  n.textContent=text;
+  n.className=css;
+  return n;
+};
+const fmt=n=>Number(n).toLocaleString("en-US");
+const runPattern=/^[a-zA-Z0-9_-]{1,64}$/;
+const tone=status=>status==="SUCCEEDED"?"good":status==="FAILED"?"bad":"warn";
+const badge=(label,kind="")=>node("span",label,"badge "+kind);
+function row(cells) {
+  const tr=node("tr");
+  for(const value of cells) tr.insertCell().append(value);
+  return tr;
+}
+const offline=window.agentDeskArchive;
+const sample=!!offline || new URLSearchParams(location.search).has("sample");
+let data=offline?.data;
+async function get(path) {
+  if(sample) {
+    if(!Object.hasOwn(data,path)) throw new Error("Sample run not found");
+    return data[path];
+  }
+  const res=await fetch(path,{cache:"no-store",signal:AbortSignal.timeout(8000)});
+  if(!res.ok) throw new Error(res.status===404?"Run not found": [401,403].includes(res.status)?
+    "Access denied. Check your permissions":res.status===429?"Stream capacity reached":"Request failed ("+res.status+")");
+  return res.json();
+}
+let selected="",source,ids=[],epoch=0,last=0,pending=false;
+let snapshotCursor=-1,request=0,snapTimer,current;
+const attempts=new Map();
+let frames=[],heldAt=null,scope=null,showing=[],traceMode="all";
+let mapping=null,planDigest=null,planRequest=0;
+let toastTimer;
+function toast(text) {
+  clearTimeout(toastTimer);
+  el("toast").hidden=false;
+  set("toast",text);
+  toastTimer=setTimeout(()=>el("toast").hidden=true,3000);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); toast("Copied to clipboard") }
+  catch { window.prompt("Copy this text",text) }
+}
+el("copy").onclick=()=>copyText(selected);
+el("command").onclick=()=>copyText("./agentdesk walkthrough");
+const narrow=matchMedia("(max-width: 840px)");
+function drawer(open,restore=true) {
+  el("sidebar").inert=narrow.matches && !open;
+  el("workspace").inert=open;
+  document.body.classList.toggle("menuOpen",open);
+  el("scrim").hidden=!open;
+  el("menu").setAttribute("aria-expanded",String(open));
+  if(open) el("search").focus();
+  else if(restore && narrow.matches) el("menu").focus();
+}
+el("menu").onclick=()=>drawer(true);
+el("closeMenu").onclick=el("scrim").onclick=()=>drawer(false);
+narrow.addEventListener("change",()=>drawer(false,false));
+document.querySelector(".skip").onclick=e=>{ e.preventDefault(); el("content").focus() };
+el("sidebar").inert=narrow.matches;
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape" && !el("scrim").hidden) drawer(false);
+  if(e.key==="/" && !e.ctrlKey && !e.metaKey && !["INPUT","SELECT"].includes(e.target.tagName)){
+    e.preventDefault();
+    if(narrow.matches) drawer(true);
+    el("search").focus();
+  }
+});
+function switchView(next) {
+  el("list").classList.toggle("muted", next!=="monitor");
+  for(const button of el("views").children){
+    const active=next===button.dataset.view;
+    el(button.dataset.view).hidden=!active;
+    if(active) {
+      button.setAttribute("aria-current","page");
+      set("currentView",button.textContent);
+    } else button.removeAttribute("aria-current");
+  }
+  if(!el("scrim").hidden) drawer(false);
+  document.title=el("currentView").textContent+" · AgentDesk";
+  window.scrollTo(0,0);
+}
+for(const button of el("views").children) button.onclick=()=>switchView(button.dataset.view);
+function chooseButton(id) {
+  const button=node("button");
+  button.title=id;
+  button.append(icon("run"),node("span",id));
+  button.onclick=()=>{ switchView("monitor");select(id) };
+  return button;
+}
+function registry() {
+  const filter=el("search").value.toLowerCase();
+  const choices=selected && current && !ids.includes(selected)?[selected,...ids]:ids;
+  const matches=choices.filter(id=>id.toLowerCase().includes(filter));
+  const active=document.activeElement?.closest("#list button")?.title;
+  el("list").replaceChildren(...matches.map(id=>{
+    const b=chooseButton(id);
+    if(id===selected) b.setAttribute("aria-current","true");
+    return b;
+  }));
+  if(active) Array.from(el("list").children).find(b=>b.title===active)?.focus({preventScroll:true});
+  set("size",ids.length===50?"50+":ids.length);
+  set("limit",filter && !matches.length ? "No listed match. Enter the exact ID to open it." :
+    ids.length===50?"First 50 IDs · Open any exact ID":ids.length?"":"No runs listed");
+}
+el("search").oninput=registry;
+el("find").onsubmit=e=>{
+  e.preventDefault();
+  switchView("monitor");
+  select(el("search").value);
+};
+function report(text,kind) {
+  el("check").hidden=false;
+  el("check").className="message "+kind;
+  set("check",text);
+}
+function streamError(text) {
+  el("streamAlert").hidden=false;
+  el("streamAlert").firstElementChild.textContent=text;
+  el("stream").className="paused";
+}
+function streamLive() {
+  el("streamAlert").hidden=true;
+  el("stream").className="live";
+  set("stream","Live");
+}
+let inFlight=false;
+async function refresh() {
+  if(inFlight) return;
+  inFlight=true;
+  try {
+    const [ops,audit,transport]=await Promise.all([get("/ops/overview"),get("/ops/audit").catch(()=>null),get("/stream-stats").catch(()=>null)]);
+    el("notice").hidden=true;
+    set("status",sample?"Sample data":"Service online");
+    el("status").className=sample?"recorded":"connected";
+    set("clock",sample?"Read-only preview":"Updated "+new Date().toLocaleTimeString("en-GB"));
+    set("admit",fmt(ops.writes.admittedWrites));
+    set("busy",ops.writes.admissionRejections+" rejected · "+ops.writes.lockTimeouts+" lock timeouts");
+    set("pool",ops.connections+" / "+ops.poolLimit);
+    set("waiting",ops.waiting+" waiting · "+ops.subscribers+" SSE clients");
+    set("heap",Math.round(ops.heapBytes/1048576)+" MiB");
+    set("heapMax",Math.round(ops.heapMax/1048576)+" MiB limit");
+    for(const [id,used,limit] of [["heapMeter",ops.heapBytes,ops.heapMax],["poolMeter",ops.connections,ops.poolLimit]]){
+      el(id).max=limit;
+      el(id).value=used;
+    }
+    set("count",!audit?"—":audit.enabled?fmt(audit.checked):"Off");
+    set("worker",!audit?"Scan status unavailable":audit.enabled?audit.invalid+" invalid · "+audit.errors+" errors":"Enable with AD_AUDIT=true");
+    const stats=transport?[["Mode",transport.mode],["Listener",["poll","shared"].includes(transport.mode)?"Not required":transport.ready?"Subscribed":"Disconnected"],
+      ["Active streams",transport.active+" / 32"],["Page reads",fmt(transport.queries)],["Empty reads",fmt(transport.empty)],["Dropped hints",fmt(transport.dropped)]]:[["Status","Unavailable"]];
+    el("transport").replaceChildren(...stats.map(([k,v])=>{
+      const box=node("div");
+      box.append(node("dt",k),node("dd",v));
+      return box;
+    }));
+    const entries=audit?.latest||[];
+    const auditKey=JSON.stringify([!!audit,entries]);
+    if(el("audits").dataset.value!==auditKey){
+      el("audits").dataset.value=auditKey;
+      el("audits").replaceChildren(...entries.map(entry=>{
+        const btn=chooseButton(entry.runId);
+        btn.append(node("small",entry.checkedAt+" · Cursor "+(entry.cursor??"?")),badge(entry.status,entry.status==="VALID"?"good":"bad"));
+        return btn;
+      }));
+      if(!entries.length) el("audits").append(node("small",audit?"No recorded scans":"Scan history unavailable"));
+    }
+    if(ids.join()!==ops.runIds.join() || !ids.length){ ids=ops.runIds; registry() }
+    if(!selected && ids.length) select(sample?"research-pipeline-07":ids[0]);
+    else if(!selected) {
+      set("emptyTitle","No runs yet");
+      set("emptyText","Open a sample to inspect a retry, or send your first run to this service.");
+      el("emptyActions").hidden=false;
+    }
+  } catch {
+    set("status","Unavailable");
+    el("status").className="offline";
+    el("notice").hidden=false;
+    set("notice","Service metrics unavailable. Last readings may be stale. Retrying every 5 seconds.");
+    if(!selected) {
+      set("emptyTitle","Cannot load runs");
+      set("emptyText","Check the local service and refresh. You can still explore a recorded sample.");
+      el("emptyActions").hidden=false;
+    }
+  } finally { inFlight=false }
+}
+async function select(id) {
+  if(!runPattern.test(id)) return;
+  const version=++epoch;
+  const changed=selected!==id;
+  selected=id;
+  el("search").value="";
+  source?.close();
+  source=null;
+  clearTimeout(snapTimer); snapTimer=null;
+  current=null;
+  if(location.hash!=="#"+id) history.replaceState(null,"","#"+id);
+  registry();
+  const chosen=el("list").querySelector("[aria-current]");
+  if(chosen) el("list").scrollTop=chosen.offsetTop-60;
+  el("empty").hidden=true;
+  el("detail").hidden=false;
+  el("check").hidden=true;
+  el("verify").disabled=true;
+  el("streamAlert").hidden=el("sync").hidden=el("summary").hidden=true;
+  el("loadPlan").hidden=true;
+  el("mapFile").value="";
+  el("toIssues").hidden=true;
+  set("verdict","Reading snapshot…");
+  set("tasks","");
+  set("cursor","Snapshot");
+  set("attempts","");
+  attempts.clear();
+  snapshotCursor=-1;
+  mapping=planDigest=null;
+  describeCoverage("Unknown","No verified mapping");
+  frames=[]; last=0;
+  heldAt=null;
+  scope=null; el("kind").value="";
+  if(changed) changeMode("all");
+  draw();
+  set("run",id);
+  el("stream").className="";
+  set("stream","Connecting…");
+  if(!await snapshot(version) || version!==epoch){
+    if(version===epoch){
+      set("stream","Unavailable");
+      set("verdict","Snapshot unavailable");
+    }
+    return;
+  }
+  if(!ids.includes(id)) registry();
+  el("verify").disabled=false;
+  loadMapping(version);
+  if(sample){
+    for(const event of data["/runs/"+id+"/stream"]) addFrame(++last,event);
+    set("stream","Recorded");
+    draw();
+    return;
+  }
+  source = new EventSource("/runs/"+id+"/stream?seconds=30");
+  source.onopen=()=>{if(version===epoch)streamLive()};
+  source.onerror=()=>{
+    if(version!==epoch) return;
+    const stopped=source.readyState===EventSource.CLOSED;
+    set("stream",stopped?"Paused":"Reconnecting");
+    streamError("Stream "+(stopped?"paused":"reconnecting")+" · Last event #"+last+". Reconnect to read from the start.");
+  };
+  source.addEventListener("agent",message=>{
+    if(version!==epoch) return;
+    const cursor=Number(message.lastEventId);
+    if(cursor<=last) return;
+    if(cursor!==last+1) {
+      source.close();
+      set("stream","Gap detected");
+      streamError("Missing events after #"+last+". Reconnect to reload the journal.");
+      return;
+    }
+    try {
+      const event=JSON.parse(message.data);
+      if(typeof event.taskId!=="string" || typeof event.kind!=="string" ||
+        !Number.isSafeInteger(event.attempt) || event.attempt<1 ||
+        !Number.isSafeInteger(event.seq) || event.seq<1) throw new Error();
+      addFrame(cursor,event);
+    } catch {
+      source.close();
+      set("stream","Invalid event");
+      streamError("Could not read event #"+cursor+". Reconnect to replay the journal.");
+      return;
+    }
+    last=cursor;
+    if(!pending){pending=true;requestAnimationFrame(draw)}
+    if(last>snapshotCursor) scheduleSnapshot(version);
+  });
+}
+el("verify").onclick=async()=>{
+  const version=epoch;
+  el("verify").disabled=true;
+  report(sample?"Reading recorded verification…":"Checking journal…","neutral");
+  try {
+    const state=await get("/runs/"+selected+"/verify");
+    if(version!==epoch) return;
+    report((sample?"Recorded check · ":"")+(state.valid?"Journal and projection agree at cursor "+state.committedCursor+". Check backup coverage separately.":
+      state.journalValid?"Projection mismatch. Preserve the database before rebuilding.":"Journal invalid. Preserve evidence and stop writes."),state.valid?"good":"bad");
+  } catch(err){if(version===epoch)report("Verification unknown. "+err.message+". Retry to check again.","bad")}
+  finally {if(version===epoch)el("verify").disabled=false}
+};
+el("reconnect").onclick=()=>select(selected);
+el("refresh").onclick=()=>{if(selected)select(selected);refresh()};
+window.addEventListener("hashchange",()=>{
+  if(runPattern.test(location.hash.slice(1))){switchView("monitor");select(location.hash.slice(1))}
+});
+function scheduleSnapshot(version, delay=180) {
+  if(snapTimer) return;
+  snapTimer=setTimeout(()=>{
+    snapTimer=null;
+    snapshot(version);
+  },delay);
+}
+async function snapshot(version) {
+  // Multiple GETs for one selection can finish out of order, including errors.
+  const ticket=++request;
+  try {
+    const state=await get("/runs/"+selected);
+    if(version!==epoch || ticket!==request) return false;
+    if(state.cursor<snapshotCursor || state.runId!==selected) throw new Error("Inconsistent snapshot");
+    current=state; snapshotCursor=state.cursor;
+    set("cursor","Snapshot · Cursor "+snapshotCursor);
+    set("history",state.complete ? "Complete" : "Incomplete");
+    el("history").className=state.complete ? "ok" : "caution";
+    const missing=state.minimumEventsToComplete-state.cursor;
+    set("gaps",state.capacityExceeded ? "Run capacity exceeded" : state.complete ?
+      "No gaps through cursor "+snapshotCursor : "Missing at least "+missing+" event"+(missing===1?"":"s"));
+    set("usage",fmt(state.observedTokens));
+    set("unknown",state.hasUnknownUsage ? "Some usage unknown" : "No explicit unknowns");
+    el("unknown").className=state.hasUnknownUsage ? "caution" : "";
+    el("tasks").replaceChildren(...state.tasks.map(t=>
+      row([t.taskId, badge((t.latestAttempt ? "#"+t.latestAttempt+" · " : "")+t.status,tone(t.status)),
+        t.complete ? "Complete" : "Incomplete",t.observedTokens])));
+    el("summary").hidden=false;
+    el("sync").hidden=true;
+    progress();
+    if(snapshotCursor<last) scheduleSnapshot(version);
+    return true;
+  } catch(err) {
+    if(version!==epoch || ticket!==request) return false;
+    if(snapshotCursor<0) report(err.message+". Check the run ID or select another run.","bad");
+    else {
+      el("sync").hidden=false;
+      set("sync","Snapshot update failed. Retrying…");
+      scheduleSnapshot(version,1500);
+    }
+    return false;
+  }
+}
+
+function addFrame(cursor,event) {
+  frames.push([cursor,event]);
+  const {taskId,attempt,seq}=event;
+  if(!attempts.has(taskId)) attempts.set(taskId,{items:[]});
+  const items=attempts.get(taskId).items;
+  while(items.length<attempt) {
+    const index=items.length+1;
+    const detail=node("details");
+    detail.dataset.task=taskId;
+    detail.dataset.attempt=index;
+    const summary=node("summary","","traceGrid");
+    const list=node("ol");
+    const inspect=node("button","Inspect events","textBtn");
+    inspect.append(icon("arrow"));
+    inspect.onclick=()=>{
+      scope={taskId,index};
+      heldAt=null;
+      el("kind").value="";
+      drawEvents();
+      el("journal").scrollIntoView({block:"start"});
+      el("clear").focus({preventScroll:true});
+    };
+    const body=node("div","","sequence");
+    body.append(list,inspect);
+    detail.append(summary,body);
+    el("attempts").append(detail);
+    items.push({taskId,index,detail,summary,list,slots:[],dirty:true});
+  }
+  const item=items[attempt-1];
+  item.slots[seq]={cursor,event};
+  item.dirty=true;
+}
+
+function renderAttempt(item) {
+  const {taskId,index,summary,list,slots}=item;
+  const end=slots.at(-1)?.event.kind;
+  const terminal=end==="FAILED" || end==="SUCCEEDED";
+  const status=terminal?end:slots[1]?"RUNNING":slots.length?"UNKNOWN":"UNSEEN";
+  let usage=null,unknown=false;
+  const gaps=[], marks=[];
+  list.replaceChildren();
+  for(let seq=1;seq<=Math.max(1,slots.length-1);seq++) {
+    const entry=slots[seq];
+    if(!entry){
+      gaps.push(seq);
+      list.append(node("li","Missing sequence "+seq,"caution"));
+      continue;
+    }
+    const {cursor,event:e}=entry;
+    marks.push(cursor);
+    if(e.kind==="USAGE_UNKNOWN") unknown=true;
+    else if(e.kind.startsWith("USAGE")) usage=(usage??0)+e.tokens;
+    list.append(node("li","Seq "+seq+" · "+e.kind+(e.kind==="USAGE"?" · "+fmt(e.tokens)+" tokens":"")+" · Cursor "+cursor));
+  }
+  item.issue=end==="FAILED"||gaps.length>0||unknown||(!terminal && !slots[1]);
+  item.failed=end==="FAILED";
+  item.dirty=false;
+  const label=node("span","","taskName");
+  label.append(icon("chevron"),node("b",taskId),node("span","#"+index));
+  const outcome=badge(status,tone(status));
+  outcome.prepend(icon(status==="FAILED"?"fail":status==="SUCCEEDED"?"ok":"wait"));
+  const distribution=node("span","","distribution");
+  const tokens=node("span",unknown?"Unknown":usage===null?"—":fmt(usage),unknown?"caution":"");
+  tokens.title=unknown?"Usage unknown":usage===null?"No usage receipt":fmt(usage)+" observed tokens";
+  const detail=node("span",tokens.title,"sr");
+  tokens.replaceChildren(node("span",tokens.textContent));
+  tokens.firstChild.setAttribute("aria-hidden","true");
+  const notes=node("span",gaps.length?"Missing seq "+gaps.slice(0,4).join(", ")+(gaps.length>4?"…":""):terminal?"Complete":"No terminal",gaps.length?"gap":"sr");
+  const state=node("span","","state");
+  state.append(outcome,notes);
+  if(marks.length){
+    const from=Math.min(...marks),to=Math.max(...marks);
+    const bar=node("span","","bar "+tone(status));
+    bar.style.setProperty("--from",from-1);
+    bar.style.setProperty("--span",to-from);
+    distribution.title="Journal cursors "+marks.join(", ");
+    for(const pos of marks) {
+      const point=node("i");
+      point.style.left=(100*(pos-from)/Math.max(to-from,1))+"%";
+      bar.append(point);
+    }
+    distribution.append(bar);
+  } else distribution.append(node("small","No events"));
+  tokens.append(detail);
+  summary.replaceChildren(label,state,distribution,tokens);
+}
+
+function outcome() {
+  if(!current) return;
+  const tasks=current.tasks;
+  const failed=tasks.filter(t=>t.status==="FAILED"),passed=tasks.filter(t=>t.status==="SUCCEEDED");
+  const text=failed.length===1?failed[0].taskId+" failed on attempt #"+failed[0].latestAttempt:
+    failed.length?failed.length+" tasks failed":passed.length===tasks.length?
+    (tasks.length===1?"Latest attempt succeeded":"All "+tasks.length+" tasks succeeded"):
+    passed.length+" of "+tasks.length+" tasks succeeded";
+  const verdict=el("verdict");
+  verdict.className=failed.length?"failure":passed.length===tasks.length?"success":"";
+  verdict.replaceChildren(icon(failed.length?"fail":passed.length===tasks.length?"ok":"wait"),node("span",text));
+  const all=Array.from(attempts.values()).flatMap(v=>v.items);
+  const issues=all.filter(item=>item.issue);
+  const historical=all.filter(item=>item.failed && item.index<attempts.get(item.taskId).items.length);
+  set("attemptCount",all.length);
+  set("issueCount",issues.length);
+  el("toIssues").hidden=!issues.length;
+  set("toIssues",historical.length && historical.length===issues.length?historical.length+" earlier failure"+(historical.length===1?"":"s"):issues.length+" to inspect");
+  for(const item of all) item.detail.hidden=traceMode==="issues" && !item.issue;
+  el("noAttempts").hidden=!!(traceMode==="issues"?issues.length:all.length);
+  set("noAttempts",!all.length?"Waiting for the first receipt.":"No failed attempts, gaps or unknown usage receipts.");
+}
+function changeMode(mode) {
+  traceMode=mode;
+  for(const key of ["all","issues","byTask"]) el(key).setAttribute("aria-pressed",String(mode===key));
+  el("taskBody").hidden=mode!=="byTask";
+  el("traceBody").hidden=mode==="byTask";
+  outcome();
+}
+for(const key of ["all","issues","byTask"]) el(key).onclick=()=>changeMode(key);
+el("toIssues").onclick=()=>{
+  changeMode("issues");
+  const first=el("attempts").querySelector("details:not([hidden])");
+  if(first) { first.open=true;first.querySelector("summary").focus() }
+};
+function progress() {
+  if(mapping) updateCoverage();
+  set("progress",snapshotCursor<0?"":last<snapshotCursor?"Replaying "+last+" / "+snapshotCursor:
+    last?(sample?"Recorded":"Stream")+" · Cursor "+last:"No receipts yet");
+  outcome();
+  if(last>snapshotCursor && snapshotCursor>=0 && el("sync").hidden)
+    set("cursor","Snapshot · Cursor "+snapshotCursor+" · Updating…");
+}
+
+function draw(){
+  pending=false;
+  for(const group of attempts.values()) for(const item of group.items) if(item.dirty) renderAttempt(item);
+  el("attempts").style.setProperty("--length",Math.max(1,last-1));
+  const count=Math.min(5,last);
+  el("axis").replaceChildren(...Array.from({length:count},(_,i)=>{
+    const n=1+Math.round((last-1)*i/Math.max(count-1,1));
+    const label=node("span","#"+n);
+    label.style.left=100*(n-1)/Math.max(last-1,1)+"%";
+    return label;
+  }));
+  drawEvents();
+  progress();
+}
+function drawEvents(){
+  const kind=el("kind").value;
+  const until=heldAt??last;
+  const filtered=!!(kind||scope);
+  const candidates=filtered?frames.slice(0,until).filter(([,e])=>
+    (!scope || (e.taskId===scope.taskId && e.attempt===scope.index)) &&
+    (!kind || (kind==="USAGE"?e.kind.startsWith("USAGE"):e.kind===kind))):frames.slice(Math.max(0,until-100),until);
+  showing=candidates.slice(-100).reverse();
+  el("filterBar").hidden=!filtered;
+  set("scope",[scope?scope.taskId+" · Attempt #"+scope.index:"",kind?el("kind").selectedOptions[0].textContent:""].filter(Boolean).join(" / "));
+  el("held").hidden=heldAt===null;
+  set("held","Journal paused at #"+until+" · "+(last-until)+" new events. Trace continues updating.");
+  const paused=heldAt!==null;
+  el("hold").setAttribute("aria-pressed",String(paused));
+  el("hold").replaceChildren(icon(paused?"play":"pause"),paused?"Resume":"Pause");
+  el("events").replaceChildren(...showing.map(([cursor,e])=>{
+    const status=e.kind==="USAGE_UNKNOWN"?"warn":e.kind==="USAGE" || e.kind==="USAGE_ZERO"?"usage":e.kind==="START"?"start":tone(e.kind);
+    const value=e.kind==="USAGE_UNKNOWN"?"Unknown":e.kind.startsWith("USAGE")?fmt(e.tokens):"—";
+    return row([cursor,e.taskId,"#"+e.attempt,e.seq,badge(e.kind,status),value]);
+  }));
+  el("noEvents").hidden=!!showing.length;
+  set("noEvents",filtered?"No matching events. Clear the filters to see all events.":"No events received yet.");
+  const total=filtered?candidates.length:until;
+  set("window",showing.length+" of "+total+(filtered?" matching":"")+(total===1?" event":" events")+" · Newest first");
+  el("download").disabled=!showing.length;
+}
+el("kind").onchange=drawEvents;
+el("clear").onclick=()=>{
+  scope=null;el("kind").value="";
+  drawEvents();el("kind").focus();
+};
+el("hold").onclick=()=>{heldAt=heldAt===null?last:null;drawEvents()};
+el("download").onclick=()=>{
+  const file={runId:selected,source:sample?"sample":"local",through:heldAt??last,events:showing.map(([cursor,event])=>({cursor,...event}))};
+  const a=node("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:"application/json"}));
+  a.download=selected+"-events.json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+async function showRecording() {
+  try {
+    const raw=offline?.restore ?? await (await fetch("/restore.jsonl",{signal:AbortSignal.timeout(8000)})).text();
+    if(offline) el("rawRecord").href="data:application/jsonl;charset=utf-8,"+encodeURIComponent(raw);
+    const rows=raw.trim().split(/\r?\n/).map(line=>JSON.parse(line));
+    const before=rows.find(r=>r.test==="stale");
+    const after=rows.find(r=>r.test==="repaired");
+    if(before.valid || !after.valid || before.sealId!==after.sealId) throw new Error();
+    el("record").replaceChildren(node("strong",before.confirmedMissingCount+" → "+after.confirmedMissingCount),
+      " confirmed events missing before and after repair. Offline example, independent of the selected run.");
+    set("evidence",after.coverage+" · "+after.eventCount+" events. Missing from the stale backup");
+    el("missing").replaceChildren(...before.missing.map(m=>node("li",m.eventId)));
+    el("drill").hidden=false;
+    function step(record) {
+      const total=record.eventCount, count=record.confirmedMissingCount;
+      set("recoveryOutcome",(total-count)+" of "+total+" confirmed events present · "+count+" missing");
+      el("before").setAttribute("aria-pressed",String(record===before));
+      el("after").setAttribute("aria-pressed",String(record===after));
+      el("blocks").replaceChildren(...Array.from({length:total},(_,i)=>{
+        const present=i<total-count;
+        const block=node("span","",present?"present":"absent");
+        block.append(icon(present?"ok":"x"),String(i+1));
+        return block;
+      }));
+    }
+    el("before").onclick=()=>step(before);
+    el("after").onclick=()=>step(after);
+    step(before);
+  } catch {
+    set("record","Recording unavailable.");
+  }
+}
+
+function describeCoverage(value,note,css="") {
+  set("coverage",value);
+  set("coverageNote",note);
+  el("coverage").className=css;
+}
+
+async function loadMapping(version,file=null) {
+  const ticket=++planRequest;
+  const current=()=>version===epoch && ticket===planRequest;
+  try {
+    if(!file) {
+      const tree=await get("/runs/"+selected+"/plan");
+      if(!current() || !tree.sourceDigest) return;
+      planDigest=tree.sourceDigest;
+      el("loadPlan").hidden=false;
+    }
+    if(file && file.size>512*1024) throw new Error();
+    const bytes=file ? await file.arrayBuffer() : offline ? new TextEncoder().encode(offline.plan) :
+      await (await fetch("/retry.canonical.json",{signal:AbortSignal.timeout(5000)})).arrayBuffer();
+    const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),
+      n=>n.toString(16).padStart(2,"0")).join("");
+    if(!current()) return;
+    if(digest!==planDigest) {
+      if(file) throw new Error();
+      describeCoverage("Unknown","Use a canonical SDK plan");
+      return;
+    }
+    const plan=JSON.parse(new TextDecoder().decode(bytes));
+    if(!Array.isArray(plan.spans) || !plan.spans.length || plan.spans.length>512) throw new Error();
+    mapping=plan.spans;
+    updateCoverage();
+  } catch {
+    if(!current()) return;
+    mapping=null;
+    describeCoverage("Unknown",file?"Plan mismatch or invalid file":"Plan unavailable","caution");
+  }
+}
+el("loadPlan").onclick=()=>el("mapFile").click();
+el("mapFile").onchange=()=>{
+  const file=el("mapFile").files[0];
+  if(file) loadMapping(epoch,file);
+  el("mapFile").value="";
+};
+
+function updateCoverage() {
+  if(last!==snapshotCursor) return describeCoverage("Syncing","Waiting for matching cursors");
+  let finished=0,matched=0,firstMissing;
+  for(const span of mapping) {
+    const slots=attempts.get(span.taskId)?.items[span.attempt-1]?.slots || [];
+    const terminal=span.type==="generation" ? 3 : 2;
+    let valid=true;
+    for(let n=1;n<=terminal;n++) {
+      const event=slots[n]?.event;
+      if(!event) {valid=false; continue}
+      const kinds=n===1 ? ["START"] : n===terminal ? ["SUCCEEDED","FAILED"] :
+        ["USAGE","USAGE_ZERO","USAGE_UNKNOWN"];
+      if(event.eventId===span.spanId+"-"+n && kinds.includes(event.kind)) matched++;
+      else valid=false;
+    }
+    if(valid) finished++;
+    else firstMissing??=span.taskId+" #"+span.attempt;
+  }
+  if(matched!==last) return describeCoverage("Unknown","Event mapping mismatch","caution");
+  const note=firstMissing ? "Incomplete · "+firstMissing : "Mapped spans only";
+  describeCoverage(finished+" / "+mapping.length,note,firstMissing?"caution":"");
+}
+
+async function init(){
+  showRecording();
+  if(sample){
+    if(!data) data=await (await fetch("/sample.json")).json();
+    el("prometheus").hidden=el("hold").hidden=el("refresh").hidden=true;
+    set("serviceInfo","Recorded in a disposable test service · Sample data");
+    el("verify").replaceChildren(icon("shield"),"Recorded check");
+    el("example").hidden=!!offline;
+    el("example").href="/";
+    el("example").replaceChildren(icon("arrow"),"Back to live service");
+  }
+  const initial=location.hash.slice(1);
+  if(runPattern.test(initial)) select(initial);
+  refresh();
+  if(!sample) setInterval(refresh,5000);
+}
+init().catch(()=>{set("emptyTitle","Sample unavailable");set("emptyText","Reload to try again.")});
+</script></body></html>
